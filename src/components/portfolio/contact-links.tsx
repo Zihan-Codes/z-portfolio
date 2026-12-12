@@ -1,10 +1,13 @@
-import { Mail } from "lucide-react";
-import { contactLinks } from "@/content/socials";
+import { Mail, MessageCircle, Phone } from "lucide-react";
+import { contactLinks, type contactMethods } from "@/content/socials";
 import { buttonVariants } from "@/components/ui/button";
 import { BrandIcon } from "./brand-icon";
 
-export function ContactIcon({ kind, size = 16 }: { kind: (typeof contactLinks)[number]["kind"]; size?: number }) {
-  return kind === "email" ? <Mail aria-hidden="true" size={size} /> : <BrandIcon slug={kind} size={size} />;
+export function ContactIcon({ kind, size = 16 }: { kind: (typeof contactMethods)[number]["kind"]; size?: number }) {
+  if (kind === "email") return <Mail aria-hidden="true" size={size} />;
+  if (kind === "phone") return <Phone aria-hidden="true" size={size} />;
+  if (kind === "whatsapp") return <MessageCircle aria-hidden="true" size={size} />;
+  return <BrandIcon src={`/images/brands/${kind}.svg`} size={size} />;
 }
 
 export function ContactLinks({ className }: { className?: string }) {

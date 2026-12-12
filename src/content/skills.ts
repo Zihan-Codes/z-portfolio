@@ -3,9 +3,9 @@ import { projects } from "./projects";
 
 export type SkillContext = "Professional" | "Academic project" | "Personal project" | "Learning";
 
-type SkillCategory = {
-  title: string;
-  entries: readonly { name: string; contexts: readonly SkillContext[] }[];
+type SkillCategory<Title extends string, Name extends string> = {
+  title: Title;
+  entries: readonly { name: Name; contexts: readonly SkillContext[] }[];
 };
 
 export const portfolioStack = ["Next.js", "React", "TypeScript", "Tailwind CSS"];
@@ -24,7 +24,7 @@ const academic = new Set(projects
 
 const personal = new Set(portfolioStack.concat("ESLint"));
 
-function category(title: string, names: readonly string[]): SkillCategory {
+function category<Title extends string, Name extends string>(title: Title, names: readonly Name[]): SkillCategory<Title, Name> {
   return {
     title,
     entries: names.map((name) => {
@@ -40,14 +40,16 @@ function category(title: string, names: readonly string[]): SkillCategory {
 
 export const skills = [
   category("Programming languages", ["PHP", "JavaScript", "TypeScript", "Java", "Python", "C"]),
-  category("Frontend", ["React", "Next.js", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS"]),
+  category("Frontend & Mobile", ["React", "Next.js", "HTML5", "CSS3", "Bootstrap", "Tailwind CSS", "React Native"]),
   category("Backend", ["Laravel", "Node.js", "Express.js", "Spring Boot", "REST APIs"]),
-  category("Mobile", ["React Native"]),
   category("Databases", ["MySQL", "MSSQL", "MongoDB", "PostgreSQL"]),
-  category("Cloud and DevOps", ["Jenkins", "CI/CD pipelines", "AWS", "Docker", "Firebase", "Vercel"]),
   category("Blockchain", ["Hyperledger Fabric", "Distributed Ledger Technology", "Smart Contracts"]),
+  category("Cloud and DevOps", ["Jenkins", "CI/CD pipelines", "AWS", "Docker", "Firebase", "Vercel"]),
   category("Development tools", ["Git", "GitHub", "VS Code", "Postman", "Insomnia", "ESLint"]),
   category("Currently exploring", ["Artificial Intelligence", "Machine Learning", "AI Engineering"]),
 ];
 
-export const coreStack = ["Laravel", "PHP", "Next.js", "React", "Java", "Spring Boot", "MySQL"];
+export type TechnologyName = (typeof skills)[number]["entries"][number]["name"];
+
+export const coreStack = ["Laravel", "PHP", "Next.js", "React", "Java", "Spring Boot", "MySQL"] satisfies readonly TechnologyName[];
+export const homepageCoreStack = [...coreStack, "Node.js"] satisfies readonly TechnologyName[];

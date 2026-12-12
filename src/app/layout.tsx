@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Navigation } from "@/components/layout/navigation";
+import { QuickContact } from "@/components/layout/quick-contact";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { personal } from "@/content/personal";
 import { buildSearchIndex } from "@/lib/search-index";
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Navigation searchEntries={buildSearchIndex()} />
           <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
+          <QuickContact />
         </ThemeProvider>
       </body>
     </html>

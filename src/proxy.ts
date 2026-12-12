@@ -1,8 +1,16 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { findArticle } from "@/content/journal";
+import journalIndex from "../.generated/journal-index.json";
 import { findProject, legacyProjectSlug } from "@/content/projects";
 
-export function proxy(request: NextRequest) {
+async function hasJournalArticle(slug: string) {
+  if (process.env.NODE_ENV === "development") {
+    const { readJournalSource } = await import("@/lib/journal-source");
+    return !!readJournalSource(slug);
+  }
+  return journalIndex.some((article) => article.slug === slug);
+}
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const [, collection, encodedSlug] = pathname.split("/");
   if (!encodedSlug || encodedSlug === "unavailable") return NextResponse.next();
@@ -15,7 +23,7 @@ export function proxy(request: NextRequest) {
       destination.pathname = `/projects/${legacyProjectSlug.to}`;
       return NextResponse.redirect(destination, 308);
     }
-    const entry = collection === "journal" ? findArticle(slug) : findProject(slug);
+    const entry = collection === "journal" ? await hasJournalArticle(slug) : findProject(slug);
     if (entry) return NextResponse.next();
   } catch {
     // Malformed percent encoding cannot match a published slug.

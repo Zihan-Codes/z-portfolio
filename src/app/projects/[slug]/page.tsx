@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { EditorialHeader } from "@/components/portfolio/editorial-header";
 import editorial from "@/components/portfolio/editorial.module.css";
 import { ArchitectureDiagram } from "@/components/portfolio/architecture-diagram";
+import { TechnologyIcon } from "@/components/portfolio/technology-icon";
 import { ProjectMedia } from "@/components/portfolio/project-media";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -107,11 +108,14 @@ export default async function ProjectPage({ params }: Props) {
         </article>
         <aside aria-label="Project details">
           <Card className={styles.sidebar}>
-            <ProjectMedia image={project.preview} illustration={project.illustration}
+            <ProjectMedia cover={project.cover}
               sizes="(min-width: 768px) 380px, 100vw" className={listing.preview} />
             <dl>
               {project.category && (
                 <><dt className={editorial.label}>Category</dt><dd>{projectCategories[project.category]}</dd></>
+              )}
+              {project.organization && (
+                <><dt className={editorial.label}>Organization</dt><dd>{project.organization}</dd></>
               )}
               {project.teamCredit && (
                 <><dt className={editorial.label}>Team credit</dt><dd>{project.teamCredit}</dd></>
@@ -119,7 +123,7 @@ export default async function ProjectPage({ params }: Props) {
               <dt className={editorial.label}>Technologies</dt>
               <dd>
                 <ul className={listing.tags} role="list">
-                  {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                  {project.technologies.map((technology) => <li key={technology}><TechnologyIcon name={technology} size={14} /> {technology}</li>)}
                 </ul>
               </dd>
             </dl>

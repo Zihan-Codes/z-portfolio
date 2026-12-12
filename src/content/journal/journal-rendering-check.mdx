@@ -1,0 +1,41 @@
+---
+title: "Journal rendering check"
+description: "An internal draft fixture for testing the Journal layout and Markdown features."
+slug: journal-rendering-check
+category: Software Engineering
+tags:
+  - Rendering fixture
+  - MDX
+featured: false
+draft: true
+---
+
+## Rendering checklist
+
+This internal fixture checks that the Journal displays paragraphs, **emphasis**, [internal links](/journal), and [external links](https://example.com/).
+
+### Code snippets
+
+```ts
+const values = [2, 4, 6];
+const total = values.reduce((sum, value) => sum + value, 0);
+```
+
+### Markdown tables
+
+| Element | Expected behaviour |
+| --- | --- |
+| Fenced code | Syntax highlighting and a copy action |
+| Table | Horizontal scrolling inside the article when needed |
+
+## Equations and quotes
+
+Inline math: $a^2 + b^2 = c^2$.
+
+$$
+\sum_{k=1}^{n} k = \frac{n(n+1)}{2}
+$$
+
+> Fixture quotation for checking blockquote styling.
+
+<Figure src="/images/interests/gardening.png" alt="Potted vegetables and a basket of tomatoes and chillies" width={1122} height={1402} caption="Image and caption rendering fixture." />

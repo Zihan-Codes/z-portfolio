@@ -42,20 +42,21 @@
   flex: 1;
   flex-direction: column;
   gap: var(--space-2);
-  padding: clamp(0.875rem, 1.75vw, 1.25rem);
+  padding: clamp(0.75rem, 1.5vw, 1.05rem);
 }
 
+.categorySlot { min-block-size: 1.2rem; }
 .category { color: var(--primary); }
-.cardTitle { font-size: clamp(1.25rem, 1.05rem + 0.65vw, 1.6rem); }
-.cardLink { display: flex; justify-content: space-between; gap: var(--space-2); overflow-wrap: anywhere; }
-.cardLink svg { flex-shrink: 0; color: var(--primary); align-self: center; }
+.cardTitle { font-size: clamp(1.125rem, 1rem + 0.6vw, 1.45rem); }
+.cardLink { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-2); overflow-wrap: anywhere; }
+.cardLink svg { margin-block-start: 0.1em; color: var(--primary); }
 .cardLink:hover { text-decoration: underline; text-underline-offset: 0.15em; }
 .cardLink::after { position: absolute; inset: 0; border-radius: var(--card-radius); content: ""; }
 .card:focus-within { outline: 2px solid var(--primary); outline-offset: 3px; }
 
 .cardBody .tags { margin-top: auto; padding-top: var(--space-2); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.tags li { padding: var(--space-1) var(--space-2); border-radius: var(--control-radius); background: var(--muted); font-size: 0.75rem; }
+.tags li { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1) var(--space-2); border-radius: var(--control-radius); background: var(--muted); font-size: 0.75rem; }
 
 .empty {
   padding: var(--space-5);

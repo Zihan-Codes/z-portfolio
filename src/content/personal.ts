@@ -1,5 +1,6 @@
 export const personal = {
   name: "Mohamed Zihan",
+  wordmark: "zihan.",
   resumeName: "Mohamed Sihan (Zihan)",
   role: "Software Engineer",
   location: "Sri Lanka",

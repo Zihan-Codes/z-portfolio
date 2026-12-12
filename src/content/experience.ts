@@ -1,9 +1,11 @@
+import type { OrganizationLogoData } from "@/components/portfolio/organization-logo";
 import { personal } from "./personal";
 
 type EmploymentMonth = `${number}-${number}`;
 
 export type Employment = {
   employer: string;
+  logo: OrganizationLogoData;
   title: string;
   arrangement?: string;
   location?: string;
@@ -11,6 +13,7 @@ export type Employment = {
   responsibilities?: readonly string[];
   achievements?: readonly string[];
   technologies?: readonly string[];
+  researchSkills?: readonly string[];
 } & (
   | { startDate: EmploymentMonth; endDate: EmploymentMonth | "present" }
   | { startDate?: never; endDate?: never }
@@ -18,6 +21,7 @@ export type Employment = {
 
 export const currentEmployment: Employment = {
   employer: "Iconblocks Inc.",
+  logo: { initials: "IB", image: { src: "/images/companies/iconblocks.png", width: 243, height: 92 } },
   title: personal.role,
   startDate: "2024-07",
   endDate: "present",
@@ -37,9 +41,28 @@ export const currentEmployment: Employment = {
   technologies: ["PHP", "Laravel", "Next.js", "React", "JavaScript", "TypeScript", "Node.js", "Java", "Spring Boot", "MySQL", "REST APIs", "Jenkins", "Git"],
 };
 
-export const previousEmployment: readonly Employment[] = [
+export const exduEmployment = {
+  employer: "ExDu Consultants",
+  logo: { initials: "ED" },
+  title: "Software Developer & Research Associate",
+  arrangement: "Part-time",
+  startDate: "2023-07",
+  endDate: "2024-07",
+  description: "Worked on freelance software development and research-related assignments while completing my final year at the University of Moratuwa.",
+  responsibilities: [
+    "Developed a secure healthcare application using the MERN stack, incorporating role-based access control and two-factor authentication.",
+    "Designed and developed small-scale PHP-based applications according to project requirements.",
+    "Reviewed academic literature, analyzed research publications and synthesized findings.",
+    "Developed skills in technical writing, literature evaluation and structured documentation.",
+  ],
+  technologies: ["MongoDB", "Express.js", "React", "Node.js", "PHP"],
+  researchSkills: ["Literature review", "Academic research", "Research paper analysis", "Technical writing"],
+} satisfies Employment;
+
+const pastRoles: readonly Employment[] = [
   {
     employer: "IgniterSpace",
+    logo: { initials: "IS", image: { src: "/images/companies/igniterspace.jfif", width: 200, height: 200 } },
     title: "Technical Instructor",
     startDate: "2023-02",
     endDate: "2024-08",
@@ -51,6 +74,7 @@ export const previousEmployment: readonly Employment[] = [
   },
   {
     employer: "ICT Agency of Sri Lanka (ICTA)",
+    logo: { initials: "ICTA", image: { src: "/images/companies/icta.jfif", width: 407, height: 220 } },
     title: "Software Engineer Intern",
     arrangement: "Internship",
     startDate: "2023-01",
@@ -62,13 +86,13 @@ export const previousEmployment: readonly Employment[] = [
     ],
     technologies: ["PHP", "Laravel", "MySQL"],
   },
-  {
-    employer: "ExDu Consultants",
-    title: "Full Stack Developer",
-    arrangement: "Part-time",
-    description: "Full-stack web application development and freelance client projects.",
-  },
+  exduEmployment,
 ];
+
+export const previousEmployment = pastRoles.toSorted((left, right) =>
+  (right.endDate ?? "").localeCompare(left.endDate ?? "") ||
+  (right.startDate ?? "").localeCompare(left.startDate ?? "")
+);
 
 export const employment = [currentEmployment, ...previousEmployment];
 

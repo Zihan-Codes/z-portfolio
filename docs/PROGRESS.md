@@ -114,3 +114,115 @@ Changed files include the root AGENTS.md and [Requirements](REQUIREMENTS.md), [D
 - Reduced the desktop hero and portrait row height by about 11% while retaining equal-height cards and responsive portrait framing. The portrait zooms to 103% on desktop hover when reduced motion is off.
 - Aligned the My Journey text with a more compact frame for the transparent portrait and added evenly spaced dividers between Education qualifications.
 - ESLint, Next.js route type generation, TypeScript and the production build passed. Chrome checked both pages at nine widths in light and dark mode, verified portrait framing and desktop height alignment, and confirmed hover behavior with and without reduced motion.
+
+## 2026-12-12 — Mobile home order and graduation milestone
+
+- Reordered the mobile homepage to introduction, portrait, current role, featured project, education and supporting cards. Kept the desktop card arrangement and the approximately 11% shorter hero and portrait row. Shortened the mobile portrait frame and added Zihan to the compact header.
+- Moved the graduation photo into its own About section alongside the supplied milestone text. Beyond the Keyboard requires personal-interest copy before it can appear.
+- ESLint, Next.js route type generation, TypeScript and production build passed. Chrome verified 40 route, width and theme combinations, including portrait framing, header fit, card order, graduation layout, education dividers and reduced-motion hover behavior.
+
+## 2026-12-12 — Company and university logos
+
+- Added the shared OrganizationLogo component to Home, Experience and the About education card. Verified the supplied files are `iconblocks.png`, `icta.jfif`, `igniterspace.jfif` and `uom.png`. Next.js optimizes the images in their original colours. The Iconblocks wordmark has a wider frame, and ExDu uses an ED monogram.
+- ESLint, Next.js route type generation, TypeScript and the production build passed. Chrome verified 48 route, theme and width combinations, including image loading, original colours, wide wordmark sizing, the single About logo, the ExDu fallback and no horizontal overflow.
+
+## 2026-12-12 — Technology logos and Stack layout
+
+- Added a shared technology icon registry, reused the local BrandIcon renderer and provided icon coverage for all 40 skills and the project tags. Brand artwork is served locally from Devicon 2.17.0, Simple Icons and the official LF Decentralized Trust Hyperledger Fabric page. Next.js, GitHub, Express and Vercel switch between monochrome theme treatments. C uses the Devicon community mark. Generic concepts use Lucide.
+- Added the eight-item Core Technologies grid and Stack link on Home. The Stack page groups labelled tiles and existing context badges under the same nine categories. Experience and project tags include compact icons. The interactive architecture and printable resume are unchanged.
+- ESLint, Next.js route type generation, TypeScript and the production build passed. Chrome verified 192 route, width and theme combinations across Home, Stack, Experience, Projects, all seven public case studies and the resume. All local logos loaded, no horizontal overflow was detected, and the architecture controls remained interactive.
+
+## 2026-12-12 — Tech Stack refinements
+
+- Combined Frontend and Mobile and grouped the desktop columns around languages and frontend, backend and data, and delivery and tools. Preserved all 40 technologies and existing experience contexts, and tightened category headings, padding and context labels.
+- Used a distinct green Spring Boot asset URL and framed the Hyperledger Fabric symbol from the existing official artwork for consistent 20px sizing. The Portfolio Architecture section and controls were retained.
+- ESLint, Next.js route type generation, TypeScript and production build passed. Chrome checked nine widths from 320 to 1920px in both themes and verified reading order, logo loading, no horizontal overflow and architecture interaction.
+
+## 2026-12-12 — Technology icon reliability
+
+- Confirmed Home and Stack used the same Spring Boot SVG URL, with 24px and 20px display sizes respectively. Both Spring Boot and Hyperledger Fabric served locally. Switched them to build-managed, content-hashed SVG imports so deployed pages reference the assets produced by the same build.
+- Added a size-matched generic fallback for failed technology image requests through the shared TechnologyIcon component. Verified all 32 registered SVG files for exact case-sensitive paths and well-formed XML.
+- ESLint, Next.js route type generation, TypeScript and the production build passed. Chrome verified 30 route, width and theme combinations and confirmed that intentionally blocked Spring Boot, Hyperledger Fabric and PHP images switched to the fallback.
+
+## 2026-12-12 — Technology icon runtime rendering
+
+- Added explicit image and React component variants to the technology registry. Reproduced the prior JSX error with an image descriptor using the older slug shape. The renderer now accepts only an explicit component as a JSX element type and falls back safely for unrecognized entries. No Next.js instant validation settings changed.
+- ESLint, route type generation, TypeScript and production build passed. Chrome rendered Home, Stack, Experience, Projects and all seven project details in both themes against development and production servers. Verified Spring Boot, Hyperledger Fabric, generic icons, client navigation and forced logo fallbacks. The production browser console and terminal had no rendering errors. The development server still reports a separate project-detail instant-navigation diagnostic for params outside Suspense. The project rendered successfully and its route code was left unchanged.
+
+## 2026-12-12 — GitHub contribution providers
+
+- Kept GitHub GraphQL as the first provider when a token is configured and added the token-free public profile API. Both normalize to 84 dated daily totals. Authenticated results with broader or unknown visibility are used only if they agree with the anonymous public profile. No private repository details enter the calendar.
+- Cached only successful public-safe calendars in the Next.js Data Cache. Failed revalidation preserves the prior data, and an empty or expired cache produces the existing unavailable state. Updated README configuration and the content checklist.
+- ESLint, Next.js type generation, TypeScript and production build passed. Verified the live token-free homepage and all 84 keyboard-accessible readings in Chrome at four widths in both themes. A build with an aged cache and blocked network preserved and rendered the previous snapshot. Mocked checks covered valid and rejected credentials, malformed responses, privacy checks, cold failure and expiry. No live GraphQL token was supplied.
+
+## 2026-12-12 — Responsive GitHub activity card
+
+- Extended the existing provider window to 168 UTC dates without changing provider selection, public visibility checks, token requirements or outage handling. The card slices the latest 12, 16 or 24 weeks based on its own width and sums only the displayed dates.
+- Added visible totals, month labels, five activity levels and a legend. Mouse hover, keyboard arrows and touch reveal daily counts. The accessible daily details dialog leaves the Bento row height unchanged. Aligned the homepage action links and added a decorative connected-node SVG to Currently Exploring.
+- ESLint, Next.js route type generation, TypeScript and production build passed. A live token-free build and a cold offline build verified the real calendar and unavailable state. Chrome checked 22 width and theme combinations, matched every displayed date and count against the fetched data, and exercised zero activity, hover, keyboard, touch, focus return and stable Bento height.
+
+## 2026-12-12 — Homepage support card refinements
+
+- Tightened vertical spacing across Core Technologies, Currently Exploring and GitHub Activity while aligning all three action links at desktop widths. Reused the MSc admission record in Currently Exploring, reduced the decorative SVG, added an About section link and spaced the calendar legend labels.
+- ESLint, route type generation, TypeScript and production build passed. Chrome checked 22 viewport and theme combinations, verified the About anchor and desktop alignment, and confirmed the calendar ranges, totals and keyboard and touch details retained their behavior.
+
+## 2026-12-12 — Personal brand and favicon
+
+- Replaced the navigation monogram with a hand-drawn geometric Z and accent dot, paired with the zihan. wordmark. The reusable BrandLogo has light and dark palette variants. The existing full professional and resume names remain in page content and metadata as configured.
+- Replaced the legacy favicon artwork and added the theme-aware SVG and 180px Apple touch icon through Next.js file-based metadata. The ICO includes 16px, 32px and 48px sizes.
+- ESLint, route type generation, TypeScript and production build passed. Chrome verified 18 width and theme combinations from 280 to 1920px, the branding home link, Search and Resume controls, and all three icon metadata URLs and raster sizes.
+
+## 2026-12-12 — Approved CV download
+
+- Added the shared Download CV action to Resume and Recruiter, gated on the approved file at `public/documents/mohamed-zihan-resume.pdf`. Resume keeps its secondary Print resume action, with responsive wrapping and a light print color scheme.
+- ESLint, route type generation, TypeScript and the production build passed. Chrome verified 32 route, width and theme combinations. Both download actions saved a byte-identical copy of the supplied PDF. Print resume invoked the browser print action, and both light and dark themes produced two A4 pages with navigation, footer and toolbar hidden.
+
+## 2026-12-12 — ExDu employment update
+
+- Added ExDu Consultants as a part-time Software Developer & Research Associate from July 2023 to July 2024, retaining the ED fallback. Previous employment is sorted by most recent end date, with overlapping dates preserved. ExDu appears in the main timeline, with research skills separate from technologies.
+- Updated the shared content used by Experience, the HTML resume, About, Recruiter, and Stack. Attributed the Healthcare ERP case study to ExDu without changing its category or URL. The supplied PDF was left unchanged.
+- ESLint, route type generation, TypeScript and production build passed. Chrome verified 96 route, width and theme combinations, the timeline ordering, research details, work attribution and professional technology contexts. The PDF hash matched the original.
+
+## 2026-12-12 — Beyond the Keyboard
+
+- Added the confirmed Gardening and Travelling interests to About using the supplied illustrations, copy, icons and tags. The images are labelled as AI-generated. Next.js Image provides responsive loading within matched frames on wide screens and stacked frames on mobile. The graduation section and photograph were retained.
+- ESLint, route type generation, TypeScript and production build passed. Chrome verified the layout at nine widths in both themes, including optimized image loading, card alignment, the disclosure and no horizontal overflow.
+
+## 2026-12-12 — Beyond the Keyboard refinements
+
+- Applied the revised Gardening and Travelling copy, moved the AI-generated image caption below the cards, and reduced the wide-screen image heights by 20% at equal widths. Adjusted the garden crop to retain the harvest in frame. Stacked mobile cards keep their original image ratio.
+- ESLint, route type generation, TypeScript and production build passed. Chrome verified the copy, caption, equal card heights, aligned tags and no horizontal overflow at nine widths in both themes.
+
+## 2026-12-12 — File-based MDX Journal
+
+- Added repository-local MDX discovery, validated YAML metadata, estimated reading times and build artifacts containing published entries only. Local development can preview drafts directly. Production excludes them from article routes, Journal listings, command-palette search and the sitemap.
+- Added compact search, category filtering and featured listings, plus an article reader with responsive contents, highlighted code and clipboard actions, tables, KaTeX, captions and related articles. Canonical, Open Graph and sitemap fields use the published metadata. The rendering fixture remains a draft.
+- ESLint, route type generation, TypeScript and the production build passed. Production dependency audit found zero vulnerabilities. Chrome verified the draft and listing at eight widths in both themes. A separate local build with two fixtures verified featured and filtered results, command-palette search, article metadata, related articles, clipboard actions, sitemap entries and HTTP 404s. The final workspace contains no published fixtures.
+
+## 2026-12-12 — First published Journal article
+
+- Added Building Reliable REST APIs: Beyond Basic CRUD Operations as a featured Backend & APIs article. Preserved the supplied prose and examples, used the article layout for the title, and added official Laravel and HTTP references.
+- Enabled HTTP syntax highlighting for shorthand endpoint examples using the existing highlighting stack. PHP and JSON remain highlighted, and text diagrams render verbatim.
+- ESLint, route type generation, TypeScript and production build passed. Chrome verified the featured listing, global search, all 17 code blocks, both tables, 13 table-of-contents links, clipboard copying, metadata, sitemap inclusion and draft exclusion at eight widths in both themes. Canonical and sitemap checks used a local test origin.
+
+## 2026-12-12 — Journal listing card consistency
+
+- Featured and regular entries now render through the shared JournalArticleCard in one evenly spaced list. The featured entry retains its label and green border.
+- ESLint, route type generation, TypeScript and production build passed. Chrome verified matching card styles, spacing, responsive fit, and working search, filters and counts at eight widths in both themes.
+
+## 2026-12-12 — Project covers and listing refinements
+
+- Added seven handcrafted 16:9 SVG covers and reused them in the listing, homepage feature and project details. Conceptual covers are stored separately from optional case-study screenshots.
+- Reduced title sizes and card padding, reserved space for confirmed category labels, and aligned title arrows and technology tags. Unconfirmed categories remain unset.
+- ESLint, route type generation, TypeScript and production build passed. Chrome verified nine widths from 320px to 1920px in both themes, including filters, keyboard focus, card alignment, no horizontal overflow, and successful cover loading on all project routes and the homepage. The build used the existing unavailable state for GitHub Activity when the providers were unreachable.
+
+## 2026-12-12 — Contact page and Quick Contact
+
+- Updated the Contact page with the approved intro and five clickable methods. The site-wide Quick Contact control uses the same centralized email, phone and prefilled WhatsApp destinations.
+- The disclosure opens from the keyboard, closes on Escape or outside interaction, sits above mobile navigation and is hidden for print. WhatsApp uses the existing Lucide chat icon because the local brand assets do not include its logo.
+- ESLint, route type generation, TypeScript and production build passed. Chrome verified eight widths in both themes, link destinations, visible keyboard focus, dismissal, modal layering, reduced motion and resume print behavior. External apps and message sending were outside the browser checks.
+
+## 2026-12-12 — Pre-deployment audit
+
+- Audited the 18 public routes at seven viewport widths in both themes, including projects, Journal, navigation, search, Resume, Contact and GitHub Activity. Verified the public asset and URL checks, production and Preview SEO behavior, and draft exclusion. Recorded release gates, known limitations and Vercel settings in [Initial release audit](RELEASE_AUDIT.md).
+- Fixed immediate keyboard focus on Quick Contact and excluded raw Journal MDX from the production runtime traces. Lint, route type generation, TypeScript, production build on Node.js 24.24.0 and the production dependency audit passed. No deployment was performed.

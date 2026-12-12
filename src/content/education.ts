@@ -1,3 +1,10 @@
+import type { OrganizationLogoData } from "@/components/portfolio/organization-logo";
+
+export const universityOfMoratuwa = {
+  name: "University of Moratuwa",
+  logo: { initials: "UoM", image: { src: "/images/education/uom.png", width: 306, height: 325 } },
+} satisfies { name: string; logo: OrganizationLogoData };
+
 type Qualification = {
   name: string;
   institution: string;
@@ -8,7 +15,7 @@ type Qualification = {
 
 export const undergraduate = {
   name: "BSc (Hons) in Information Technology",
-  institution: "University of Moratuwa",
+  institution: universityOfMoratuwa.name,
   status: "Completed",
   period: "2020–2024",
   details: ["GPA 3.0"],

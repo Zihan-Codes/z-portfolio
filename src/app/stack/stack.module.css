@@ -13,20 +13,67 @@
   padding: clamp(1rem, 2vw, 1.5rem);
 }
 
-.entries li {
-  display: grid;
-  grid-template-columns: 16px minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-2);
-  padding-block: var(--space-2);
-  border-top: 1px solid var(--border);
-  font-size: 0.875rem;
-  font-weight: 600;
+.grid > .category {
+  gap: 0.625rem;
+  padding: clamp(0.875rem, 1.6vw, 1.25rem);
 }
 
-.entries img { margin-top: 3px; }
-.entries li > div { grid-column: 2; }
-.entries small { display: block; color: var(--muted-foreground); font-size: 0.75rem; font-weight: 400; }
+.categoryTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: clamp(1.075rem, 1rem + 0.35vw, 1.3rem);
+}
+
+.categoryTitle svg {
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
+  gap: var(--space-2);
+}
+
+.tile {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--background);
+}
+
+.technology {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.contexts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem var(--space-1);
+}
+
+.contexts li {
+  padding: 0.0625rem var(--space-1);
+  border-radius: var(--space-1);
+  font-size: 0.71875rem;
+  line-height: 1.3;
+}
+
+.professional { background: var(--feature); color: var(--feature-ink); }
+.academic { background: var(--muted); color: var(--foreground); }
+.personal { outline: 1px solid var(--border); outline-offset: -1px; color: var(--muted-foreground); }
+.exploring { background: var(--feature); color: var(--feature-ink); font-weight: 600; }
 
 .learning {
   border-color: var(--feature-border);
@@ -34,14 +81,14 @@
   color: var(--feature-ink);
 }
 
-.learning .entries li { border-color: var(--feature-border); }
-.learning .entries small { color: inherit; }
+.learning .tile { border-color: var(--feature-border); background: var(--card); color: var(--foreground); }
 
 @media (min-width: 40rem) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid { display: block; columns: 2; column-gap: var(--space-3); }
+  .grid > .category { break-inside: avoid; margin-bottom: var(--space-3); }
 }
 
 @media (min-width: 64rem) {
-  .grid { display: block; columns: 3; column-gap: var(--space-4); }
-  .grid > .category { break-inside: avoid; margin-bottom: var(--space-4); }
+  .grid { columns: 3; }
+  .grid > [data-column-start] { break-before: column; }
 }

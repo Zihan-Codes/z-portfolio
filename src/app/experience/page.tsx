@@ -1,4 +1,6 @@
 import { BriefcaseBusiness, CalendarDays, ChevronDown } from "lucide-react";
+import { TechnologyIcon } from "@/components/portfolio/technology-icon";
+import { OrganizationLogo } from "@/components/portfolio/organization-logo";
 import { EditorialHeader } from "@/components/portfolio/editorial-header";
 import editorial from "@/components/portfolio/editorial.module.css";
 import { Card } from "@/components/ui/card";
@@ -13,15 +15,19 @@ function Role({ role }: { role: Employment }) {
   const context = [role.location, role.arrangement].filter(Boolean).join(" · ");
   const sections = [
     { title: "Responsibilities", items: role.responsibilities },
+    { title: "Research skills", items: role.researchSkills },
     { title: "Achievements", items: role.achievements },
   ];
 
   return (
     <>
       <header className={styles.roleHeader}>
-        <div>
-          <h3 className={editorial.sectionTitle}>{role.title}</h3>
-          <p className={styles.employer}>{role.employer}</p>
+        <div className={styles.identity}>
+          <OrganizationLogo name={role.employer} logo={role.logo} />
+          <div>
+            <h3 className={editorial.sectionTitle}>{role.title}</h3>
+            <p className={styles.employer}>{role.employer}</p>
+          </div>
         </div>
         {(period || context) && (
           <div className={styles.roleContext}>
@@ -33,7 +39,7 @@ function Role({ role }: { role: Employment }) {
       {role.description && <p className={styles.description}>{role.description}</p>}
       {!!role.technologies?.length && (
         <ul className={styles.tags} role="list" aria-label="Technologies">
-          {role.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+          {role.technologies.map((technology) => <li key={technology}><TechnologyIcon name={technology} size={14} /> {technology}</li>)}
         </ul>
       )}
       {sections.some(({ items }) => items?.length) && (
@@ -54,9 +60,6 @@ function Role({ role }: { role: Employment }) {
 }
 
 export default function ExperiencePage() {
-  const datedRoles = previousEmployment.filter(({ startDate }) => startDate);
-  const undatedRoles = previousEmployment.filter(({ startDate }) => !startDate);
-
   return (
     <div className={`site-container ${editorial.page}`}>
       <EditorialHeader title="Experience">Enterprise software engineering, technical education and freelance development.</EditorialHeader>
@@ -68,22 +71,14 @@ export default function ExperiencePage() {
           <Role role={currentEmployment} />
         </Card>
       </section>
-      <div className={styles.history}>
-        <section aria-labelledby="previous-roles">
-          <h2 id="previous-roles" className={editorial.sectionTitle}>Previous roles</h2>
-          <ul className={styles.timeline} role="list">
-            {datedRoles.map((role) => (
-              <li key={role.employer}><Card className={styles.role}><Role role={role} /></Card></li>
-            ))}
-          </ul>
-        </section>
-        {!!undatedRoles.length && (
-          <section aria-labelledby="additional-roles">
-            <h2 id="additional-roles" className={editorial.sectionTitle}>Additional experience</h2>
-            {undatedRoles.map((role) => <Card key={role.employer} className={styles.role}><Role role={role} /></Card>)}
-          </section>
-        )}
-      </div>
+      <section className={styles.history} aria-labelledby="previous-roles">
+        <h2 id="previous-roles" className={editorial.sectionTitle}>Previous roles</h2>
+        <ul className={styles.timeline} role="list">
+          {previousEmployment.map((role) => (
+            <li key={role.employer}><Card className={styles.role}><Role role={role} /></Card></li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

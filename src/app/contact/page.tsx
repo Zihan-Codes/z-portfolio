@@ -4,7 +4,7 @@ import { ContactIcon } from "@/components/portfolio/contact-links";
 import { EditorialHeader } from "@/components/portfolio/editorial-header";
 import editorial from "@/components/portfolio/editorial.module.css";
 import { buttonVariants } from "@/components/ui/button";
-import { contactLinks } from "@/content/socials";
+import { contactMethods } from "@/content/socials";
 import { pageMetadata } from "@/lib/site-metadata";
 import styles from "./contact.module.css";
 
@@ -13,9 +13,15 @@ export const metadata = pageMetadata("/contact", "Contact", "Professional inquir
 export default function ContactPage() {
   return (
     <div className={`site-container ${editorial.page}`}>
-      <EditorialHeader title="Contact">Professional inquiries and collaboration.</EditorialHeader>
+      <EditorialHeader title="Contact">Let&apos;s connect and explore opportunities to work together.</EditorialHeader>
+      <section className={styles.intro} aria-labelledby="contact-intro">
+        <h2 id="contact-intro" className={editorial.sectionTitle}>Let&apos;s start a conversation.</h2>
+        <p className={editorial.muted}>
+          Feel free to reach out for professional opportunities, software development projects, technical discussions or collaborations.
+        </p>
+      </section>
       <ul className={styles.methods} aria-label="Contact methods" role="list">
-        {contactLinks.map(({ kind, href, label, detail }) => (
+        {contactMethods.map(({ kind, href, label, detail }) => (
           <li key={href}>
             <a href={href} className={styles.method}>
               <span className={styles.icon}><ContactIcon kind={kind} size={20} /></span>

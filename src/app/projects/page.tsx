@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { EditorialHeader } from "@/components/portfolio/editorial-header";
 import editorial from "@/components/portfolio/editorial.module.css";
+import { TechnologyIcon } from "@/components/portfolio/technology-icon";
 import { ProjectMedia } from "@/components/portfolio/project-media";
 import { Card } from "@/components/ui/card";
 import { projectCategories, projects } from "@/content/projects";
@@ -20,21 +21,23 @@ export default function ProjectsPage() {
         category: project.category,
         card: (
           <Card className={styles.card}>
-            <ProjectMedia image={project.preview} illustration={project.illustration}
+            <ProjectMedia cover={project.cover}
               className={styles.preview} sizes="(min-width: 1280px) 390px, (min-width: 640px) 48vw, 100vw" />
             <div className={styles.cardBody}>
-              {project.category && (
-                <p className={`${editorial.label} ${styles.category}`}>{projectCategories[project.category]}</p>
-              )}
+              <div className={styles.categorySlot}>
+                {project.category && (
+                  <p className={`${editorial.label} ${styles.category}`}>{projectCategories[project.category]}</p>
+                )}
+              </div>
               <h2 className={`${editorial.sectionTitle} ${styles.cardTitle}`}>
                 <Link href={`/projects/${project.slug}`} className={styles.cardLink}>
-                  {project.title}<ArrowUpRight size={20} aria-hidden="true" />
+                  <span>{project.title}</span><ArrowUpRight size={18} aria-hidden="true" />
                 </Link>
               </h2>
               <p className={editorial.muted}>{project.description}</p>
               {!!project.technologies.length && (
                 <ul className={styles.tags} aria-label="Technologies" role="list">
-                  {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                  {project.technologies.map((technology) => <li key={technology}><TechnologyIcon name={technology} size={14} /> {technology}</li>)}
                 </ul>
               )}
             </div>

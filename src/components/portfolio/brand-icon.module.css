@@ -3,4 +3,4 @@
   object-fit: contain;
 }
 
-:global(.dark) .icon { filter: invert(1); }
+:global(.dark) .icon[data-monochrome] { filter: invert(1); }

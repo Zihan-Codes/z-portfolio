@@ -1,4 +1,4 @@
-import { articles } from "@/content/journal";
+import { getPublishedArticles } from "@/lib/journal";
 import { projects } from "@/content/projects";
 import { skills } from "@/content/skills";
 import { employment } from "@/content/experience";
@@ -44,9 +44,9 @@ export function buildSearchIndex(): SearchResult[] {
       kind: "Technology" as const,
       keywords: `${title} ${contexts.join(" ")} tech stack`,
     }))),
-    ...articles.map(({ slug, title, description, category }) => ({
+    ...getPublishedArticles().map(({ slug, title, description, category, tags }) => ({
       id: `article-${slug}`, label: title, href: `/journal/${slug}`, kind: "Article" as const,
-      keywords: `${description} ${category}`,
+      keywords: `${description} ${category} ${tags.join(" ")}`,
     })),
     ...(["light", "dark", "system"] as const).map((theme) => ({
       id: `theme-${theme}`, label: `Use ${theme} theme`, kind: "Action" as const, theme,

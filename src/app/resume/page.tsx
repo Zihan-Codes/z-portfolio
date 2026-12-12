@@ -1,10 +1,8 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { pageMetadata } from "@/lib/site-metadata";
 import Link from "next/link";
-import { Download, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import editorial from "@/components/portfolio/editorial.module.css";
-import { buttonVariants } from "@/components/ui/button";
+import { ResumeDownload } from "@/components/portfolio/resume-download";
 import { Card } from "@/components/ui/card";
 import { education } from "@/content/education";
 import { employment, employmentPeriod } from "@/content/experience";
@@ -17,21 +15,13 @@ import styles from "./resume.module.css";
 
 export const metadata = pageMetadata("/resume", "Resume", `Online resume for ${personal.resumeName}, ${personal.role}.`);
 
-const pdfName = "mohamed-zihan-resume.pdf";
-
 export default function ResumePage() {
-  const hasPdf = existsSync(join(process.cwd(), "public", "resume", pdfName));
-
   return (
     <div className={`site-container ${editorial.page} ${styles.resume}`}>
       <div className={styles.toolbar}>
         <p className={editorial.label}>Resume</p>
         <div className={styles.actions}>
-          {hasPdf && (
-            <a href={`/resume/${pdfName}`} download={pdfName} className={buttonVariants()}>
-              <Download aria-hidden="true" /> Download PDF
-            </a>
-          )}
+          <ResumeDownload />
           <PrintButton />
         </div>
       </div>
@@ -60,6 +50,9 @@ export default function ResumePage() {
                     {role.description && <p>{role.description}</p>}
                     {!!role.responsibilities?.length && (
                       <ul className={styles.bullets}>{role.responsibilities.map((item) => <li key={item}>{item}</li>)}</ul>
+                    )}
+                    {!!role.researchSkills?.length && (
+                      <p><strong>Research skills</strong> · {role.researchSkills.join(", ")}</p>
                     )}
                   </li>
                 ))}

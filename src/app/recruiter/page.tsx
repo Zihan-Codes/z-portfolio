@@ -1,6 +1,7 @@
 import { pageMetadata } from "@/lib/site-metadata";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { ResumeDownload } from "@/components/portfolio/resume-download";
 import { EditorialHeader } from "@/components/portfolio/editorial-header";
 import editorial from "@/components/portfolio/editorial.module.css";
 import { buttonVariants } from "@/components/ui/button";
@@ -20,7 +21,8 @@ export default function RecruiterPage() {
     <div className={`site-container ${editorial.page}`}>
       <EditorialHeader title={personal.name}>{personal.role} · {personal.location} · {personal.workArrangement}</EditorialHeader>
       <div className={styles.actions}>
-        <Link href="/resume" className={buttonVariants()}>View resume <ArrowUpRight aria-hidden="true" /></Link>
+        <ResumeDownload />
+        <Link href="/resume" className={buttonVariants({ variant: "outline" })}>View resume <ArrowUpRight aria-hidden="true" /></Link>
         <Link href="/contact" className={buttonVariants({ variant: "outline" })}>Contact <ArrowUpRight aria-hidden="true" /></Link>
       </div>
       <div className={styles.grid}>
@@ -44,9 +46,10 @@ export default function RecruiterPage() {
         <Card className={styles.card}>
           <h2 className={editorial.sectionTitle}>Selected work</h2>
           <ul className={styles.records} role="list">
-            {projects.slice(0, 2).map(({ slug, title, description }) => (
+            {projects.slice(0, 2).map(({ slug, title, description, organization }) => (
               <li key={slug}>
                 <Link href={`/projects/${slug}`} className={styles.project}>{title} <ArrowUpRight size={16} aria-hidden="true" /></Link>
+                {organization && <p className={editorial.muted}>{organization}</p>}
                 <p className={editorial.muted}>{description}</p>
               </li>
             ))}

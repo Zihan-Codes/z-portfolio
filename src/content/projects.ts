@@ -1,4 +1,5 @@
 import type { ArchitectureGraph } from "./architecture";
+import { exduEmployment } from "./experience";
 
 export const projectCategories = {
   professional: "Professional",
@@ -10,7 +11,6 @@ export const projectCategories = {
 } as const;
 
 export type ProjectCategory = keyof typeof projectCategories;
-export type ProjectIllustration = "security" | "diary" | "schedule" | "hospital" | "inventory" | "vehicle" | "payments" | "enterprise";
 
 export type ProjectImage = {
   src: `/images/projects/${string}`;
@@ -34,9 +34,9 @@ type ProjectRecord = {
   title: string;
   description: string;
   overview?: readonly string[];
+  organization?: string;
   technologies: readonly string[];
-  preview?: ProjectImage;
-  illustration: ProjectIllustration;
+  cover?: ProjectImage;
   published: boolean;
   proposedCategory?: ProjectCategory;
   caseStudy?: CaseStudy;
@@ -57,7 +57,6 @@ const enterpriseProject: ProjectRecord = {
   published: false,
   description: "Engineering contributions to enterprise workforce management software covering employee scheduling, backend APIs, attendance synchronization, payroll integrations and business process automation.",
   technologies: ["Laravel", "PHP", "Next.js", "React", "MySQL", "REST APIs"],
-  illustration: "enterprise",
   teamCredit: "Contributions delivered as part of an enterprise software engineering team.",
   caseStudy: {
     contribution: ["Contributed to workforce management features and backend APIs alongside other engineers."],
@@ -74,11 +73,15 @@ const enterpriseProject: ProjectRecord = {
 const healthcareProject: ProjectRecord = {
   slug: "hospital-management-security-system",
   title: "Healthcare ERP & Secure Records System",
+  organization: exduEmployment.employer,
   category: "freelance",
   published: true,
   description: "A secure full-stack healthcare application for managing medical files, patient records and hospital workflows.",
   technologies: ["MongoDB", "Express.js", "React", "Node.js"],
-  illustration: "security",
+  cover: {
+    src: "/images/projects/covers/healthcare-erp.svg",
+    alt: "Patient records and a padlock beside a security shield.",
+  },
   caseStudy: {
     sections: [{
       title: "Records and access controls",
@@ -100,7 +103,10 @@ const projectRecords: readonly ProjectRecord[] = [
     published: true,
     description: "A full-stack scheduling application that lets managers create employee shifts and view weekly rosters.",
     technologies: ["Java", "Spring Boot", "React", "MySQL"],
-    illustration: "schedule",
+    cover: {
+      src: "/images/projects/covers/employee-shifts.svg",
+      alt: "Employee rows with coloured shift blocks across a weekly calendar.",
+    },
     caseStudy: {
       sections: [{
         title: "Shift validation",
@@ -115,7 +121,10 @@ const projectRecords: readonly ProjectRecord[] = [
     published: true,
     description: "An enterprise application development project supporting hospital administration, patient admission tracking and medical record management.",
     technologies: ["Java", "Spring Boot", "React", "MySQL"],
-    illustration: "hospital",
+    cover: {
+      src: "/images/projects/covers/hospital-platform.svg",
+      alt: "A hospital linked to patient records and administrative folders.",
+    },
   },
   {
     slug: "blockchain-inventory-management-system",
@@ -124,7 +133,10 @@ const projectRecords: readonly ProjectRecord[] = [
     published: true,
     description: "A full-stack inventory and supply chain platform designed to support immutable tracking and financing transparency for perishable goods.",
     technologies: ["MongoDB", "Express.js", "React", "Node.js", "Hyperledger Fabric", "Blockchain"],
-    illustration: "inventory",
+    cover: {
+      src: "/images/projects/covers/blockchain-inventory.svg",
+      alt: "Connected ledger blocks above inventory packages.",
+    },
   },
   {
     slug: "companion",
@@ -133,7 +145,10 @@ const projectRecords: readonly ProjectRecord[] = [
     published: true,
     description: "A unified web and mobile transportation management platform for employee vehicle requests and fleet scheduling.",
     technologies: ["React", "React Native", "Laravel", "MySQL"],
-    illustration: "vehicle",
+    cover: {
+      src: "/images/projects/covers/companion-vehicle-booking.svg",
+      alt: "A vehicle over a route map with location markers.",
+    },
     teamCredit: "Academic group project",
     caseStudy: {
       sections: [{
@@ -148,7 +163,10 @@ const projectRecords: readonly ProjectRecord[] = [
     published: true,
     description: "A transaction management solution designed to automate client communication workflows and centralize payment reporting.",
     technologies: ["MongoDB", "Express.js", "React", "Node.js"],
-    illustration: "payments",
+    cover: {
+      src: "/images/projects/covers/business-transactions.svg",
+      alt: "Transaction documents linked to payment and reporting symbols.",
+    },
   },
   {
     slug: "diary-mobile-app",
@@ -157,7 +175,10 @@ const projectRecords: readonly ProjectRecord[] = [
     published: true,
     description: "A mobile application for recording personal memories, daily activities and thoughts.",
     technologies: ["React Native", "Laravel", "MySQL"],
-    illustration: "diary",
+    cover: {
+      src: "/images/projects/covers/diary-mobile-app.svg",
+      alt: "A smartphone with journal pages and handwritten notes.",
+    },
   },
 ];
 

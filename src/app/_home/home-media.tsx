@@ -21,7 +21,7 @@ export function Portrait() {
 
 export function ProjectArt() {
   return (
-    <ProjectMedia image={featuredProject.preview} illustration={featuredProject.illustration}
+    <ProjectMedia cover={featuredProject.cover}
       className={styles.projectArt} sizes="(min-width: 1280px) 365px, (min-width: 1024px) 31vw, (min-width: 640px) 47vw, 100vw" />
   );
 }
