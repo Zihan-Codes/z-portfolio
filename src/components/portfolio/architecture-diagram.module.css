@@ -1,0 +1,24 @@
+.diagram { display: grid; min-width: 0; gap: var(--space-3); }
+.diagram figcaption { color: var(--muted-foreground); font-size: 0.875rem; }
+
+.nodes { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.nodes button {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--card);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--interaction-time), border-color var(--interaction-time);
+}
+.nodes button:hover { background: var(--muted); }
+.nodes button[data-connected="true"] { border-color: var(--input); }
+.nodes button[aria-pressed="true"] { border-color: var(--primary); background: var(--feature); color: var(--feature-ink); }
+
+.detail { padding: var(--space-4); border-inline-start: 2px solid var(--primary); background: var(--muted); }
+.detail h3 { font-weight: 700; }
+.connections { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+.connections span { display: flex; flex-wrap: wrap; gap: var(--space-1); align-items: center; font-weight: 600; }
+.connections small { display: block; color: var(--muted-foreground); }

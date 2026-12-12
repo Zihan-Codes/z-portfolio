@@ -1,0 +1,54 @@
+.palette {
+  position: fixed;
+  inset: max(var(--space-4), env(safe-area-inset-top)) var(--right-gutter) auto var(--left-gutter);
+  width: auto;
+  max-width: 36rem;
+  max-height: calc(100dvh - max(var(--space-4), env(safe-area-inset-top)) - max(var(--space-4), var(--safe-bottom)));
+  margin-inline: auto;
+  padding: var(--space-4);
+  overflow: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: var(--overlay-shadow);
+}
+
+.palette[open] { animation: appear var(--interaction-time) ease-out; }
+@keyframes appear { from { transform: translateY(-6px); } }
+.palette::backdrop { background: var(--overlay); }
+:global(html):has(.palette[open]) { overflow: hidden; }
+
+.heading, .inputRow { display: flex; align-items: center; gap: var(--space-2); }
+.heading { justify-content: space-between; margin-bottom: var(--space-2); }
+.heading h2 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.035em; }
+.inputRow {
+  padding-inline: var(--space-3);
+  border: 1px solid var(--input);
+  border-radius: var(--control-radius);
+  color: var(--muted-foreground);
+}
+.inputRow:focus-within { outline: 2px solid var(--primary); outline-offset: 2px; }
+.inputRow input { width: 100%; min-width: 0; min-height: 46px; color: var(--foreground); outline: none; }
+.inputRow input::placeholder { color: var(--muted-foreground); }
+
+.results { max-height: min(25rem, 50dvh); margin-top: var(--space-3); overflow: auto; }
+.results li {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--control-radius);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.results li:is(:hover, [aria-selected="true"]) { background: var(--muted); }
+.results li svg { flex-shrink: 0; color: var(--primary); }
+.results small { display: block; color: var(--muted-foreground); font-size: 0.75rem; font-weight: 400; }
+.empty { padding-block: var(--space-4); color: var(--muted-foreground); }
+
+@media (min-width: 40rem) { .palette { inset-block-start: 9vh; } }
+@media (prefers-reduced-motion: reduce) { .palette[open] { animation: none; } }

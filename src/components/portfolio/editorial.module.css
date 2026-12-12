@@ -1,0 +1,43 @@
+.page {
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.header {
+  padding-block: clamp(1.25rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.header h1 {
+  font-size: clamp(2.625rem, 7vw, 5.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.075em;
+  overflow-wrap: break-word;
+}
+
+.header p {
+  max-width: 52ch;
+  margin-top: var(--space-3);
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.8vw, 1.25rem);
+}
+
+.sectionTitle {
+  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.muted { color: var(--muted-foreground); }
+
+.label {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+
+@media (min-width: 40rem) {
+  .page { padding-top: var(--space-6); }
+}

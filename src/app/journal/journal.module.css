@@ -1,0 +1,82 @@
+.list {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 54rem;
+  margin-top: var(--space-5);
+}
+
+.item, .empty {
+  display: grid;
+  gap: var(--space-2);
+  padding: clamp(1.125rem, 3vw, 2rem);
+}
+
+.empty {
+  max-width: 54rem;
+  margin-top: var(--space-5);
+}
+
+.empty svg { color: var(--primary); margin-bottom: var(--space-2); }
+
+.itemLink { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 44px; }
+.itemLink svg { flex-shrink: 0; color: var(--primary); }
+.itemLink:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  align-items: baseline;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+
+.category { color: var(--primary); font-weight: 650; }
+.article { max-width: 54rem; margin-inline: auto; }
+.article > .meta { margin-block: var(--space-4) var(--space-6); }
+.article h1 { font-size: clamp(2.35rem, 6vw, 4.5rem); letter-spacing: -0.06em; }
+
+.prose {
+  max-width: 65ch;
+  min-width: 0;
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.prose > * + * { margin-top: var(--space-5); }
+.prose > h2 {
+  margin-top: var(--space-7);
+  font-size: clamp(1.5rem, 3vw, 2.125rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+
+.prose > h2 + * { margin-top: var(--space-2); }
+.prose ul { padding-inline-start: var(--space-5); list-style: disc; }
+.prose li + li { margin-top: var(--space-2); }
+
+.code {
+  border: 1px solid var(--border);
+  border-radius: var(--card-radius);
+  background: var(--card);
+}
+
+.code p {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+.code pre {
+  overflow-x: auto;
+  padding: var(--space-4);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.875rem;
+  white-space: pre;
+}
+
+.code pre:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.prose figure img { width: 100%; height: auto; border-radius: var(--control-radius); }
+.prose figcaption { margin-top: var(--space-2); color: var(--muted-foreground); font-size: 0.875rem; }

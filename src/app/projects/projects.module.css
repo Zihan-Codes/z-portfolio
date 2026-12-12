@@ -1,0 +1,65 @@
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-block: var(--space-5) var(--space-4);
+}
+
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-2); min-width: 0; }
+
+.filters label span {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: var(--card);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--interaction-time);
+}
+
+.filters label:hover span { background: var(--muted); }
+.filters input:checked + span {
+  border-color: var(--primary);
+  background: var(--feature);
+  color: var(--feature-ink);
+}
+
+.filters input:focus-visible + span { outline: 2px solid var(--primary); outline-offset: 2px; }
+.count, .pending { color: var(--muted-foreground); font-size: 0.8125rem; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.card { position: relative; height: 100%; padding: var(--space-2); }
+.preview { width: 100%; aspect-ratio: 2 / 1; min-height: 8rem; }
+
+.cardBody {
+  display: grid;
+  gap: var(--space-2);
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.category { color: var(--primary); }
+.cardLink { display: inline-flex; align-items: baseline; gap: var(--space-2); }
+.cardLink svg { flex-shrink: 0; color: var(--primary); align-self: center; }
+.cardLink:hover { text-decoration: underline; text-underline-offset: 0.15em; }
+.cardLink::after { position: absolute; inset: 0; border-radius: var(--card-radius); content: ""; }
+.card:focus-within { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+.tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.tags li { padding: var(--space-1) var(--space-2); border-radius: var(--control-radius); background: var(--muted); font-size: 0.75rem; }
+
+.empty {
+  padding: var(--space-5);
+  border: 1px dashed var(--border);
+  border-radius: var(--card-radius);
+  color: var(--muted-foreground);
+}
+
+@media (min-width: 40rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

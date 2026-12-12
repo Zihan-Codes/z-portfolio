@@ -1,0 +1,33 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.story { max-width: 65ch; }
+
+.story section + section {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.story p { margin-block: var(--space-2); color: var(--muted-foreground); }
+.story a { margin-top: var(--space-2); }
+
+.education {
+  display: grid;
+  gap: var(--space-3);
+  padding: clamp(1.125rem, 3vw, 2rem);
+  border-color: var(--feature-border);
+  background: var(--feature);
+  color: var(--feature-ink);
+}
+
+@media (min-width: 48rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+  }
+}

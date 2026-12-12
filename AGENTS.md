@@ -15,3 +15,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+
+## Portfolio engineering
+
+- Follow [requirements](docs/REQUIREMENTS.md), [design system](docs/DESIGN_SYSTEM.md) and [implementation plan](docs/IMPLEMENTATION_PLAN.md). Work one phase at a time and stop at its boundary.
+- Keep strict TypeScript and the App Router. Use Server Components by default and keep interactive client boundaries small.
+- Prefer existing compatible dependencies. Use Tailwind semantic tokens, shadcn where appropriate, Lucide icons, next-themes and restrained Motion. Keep the site Vercel-deployable with local content.
+- Store portfolio content in typed modules. Publish verified facts, approved assets and working links. Keep confidential information and secrets out of the repository.
+- Build mobile-first with semantic HTML, keyboard support, visible focus, safe-area spacing and reduced-motion support. Use Next.js font and image optimization.
+- After each implementation phase, run lint, type generation and TypeScript checks, and a production build. Test relevant widths in a browser when available and record results in [progress](docs/PROGRESS.md).
