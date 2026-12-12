@@ -88,3 +88,29 @@ Changed files include the root AGENTS.md and [Requirements](REQUIREMENTS.md), [D
 - A clean npm install, ESLint, route type generation, strict TypeScript and production build passed on Node.js 24.24.0. The audit copy used an explicit Turbopack root to avoid inheriting its parent workspace's lockfile. Aligned ESLint to 9.39.5 to satisfy the existing Next.js lint plugins' peer ranges. npm reported zero advisories for the final production and development lockfile. README now covers setup, content editing, environment configuration and Vercel deployment.
 - npm marks the compatible ESLint 9 release as deprecated. This affects the development lint toolchain. Upgrading ESLint requires a Next.js lint configuration whose plugins support a maintained major.
 - Production deployment and domain confirmation are pending. Approved portrait and project imagery, articles, PDF resume, verified contact links and GitHub credentials remain unavailable. Their content-dependent paths need verification when those inputs are supplied.
+
+## 2026-12-12 — Phase 8 content integration
+
+- Updated the typed profile, biography, employment, education, project, skill, social, journal and architecture records and connected them to the existing pages, search and metadata. The current role leads the timeline. Dated prior roles preserve overlaps, and ExDu appears in a separate section. The MSc is listed as selected for admission for January 2027.
+- Published seven case-study routes. Featured the Healthcare ERP on the original security project URL and permanently redirected the former combined Companion and Diary URL to Companion. Diary has its own route. The workforce platform is unpublished pending disclosure approval. Project covers use illustrations until approved screenshots arrive.
+- Verified ESLint, Next.js route type generation, strict TypeScript and the production build with Next.js 16.5.1 on the local Node.js 26.15.0 runtime. Chrome checked 16 routes at eight widths from 320 to 1920px in light and dark mode with no horizontal overflow across 256 combinations. Browser checks covered category filters, contact link targets, experience disclosure, recruiter information, resume identity and command palette searches. HTTP checks covered the legacy redirect and 404s for unpublished or missing content. Chrome generated a three-page print PDF.
+- The GitHub and LinkedIn hrefs and email mailto were verified locally. LinkedIn's regional public profile was also found. The external GitHub profile response and authenticated contribution feed could not be verified. The portrait and download use their missing-file fallbacks. See the content checklist for approved assets, case-study confirmations, credentials and the production origin still required.
+
+## 2026-12-12 — Phase 9 visual refinement
+
+- Reduced inner-page and case-study title scales with responsive clamps and tightened vertical spacing. Compacted the homepage hero, centered the portrait monogram fallback, and emphasized the current role, education, AI learning and core technologies within the existing Bento layout.
+- Refined project cards with 16:9 covers, consistent tags and a three-column grid on wide screens. Kept the covers illustrative, using the existing icon motifs with distinct treatments. Refined the Experience timeline with visible dates and employers, keyboard-operable details and a prominent current-role card. Reworked Contact and added the shared email, GitHub and LinkedIn links to the footer.
+- Added compact monochrome brand icons and a denser desktop Stack layout. The vendored assets come from Simple Icons 16.40.0 and Bootstrap Icons 1.13.1, with license files alongside the SVGs. No runtime dependency was added.
+- ESLint, Next.js route type generation, TypeScript and the production build passed. In Chrome, 16 routes passed horizontal-overflow and clipping checks at 320, 375, 390, 430, 768, 1024, 1440 and 1920px in both themes, for 256 combinations. Reviewed representative mobile and desktop screenshots. Twenty-four axe WCAG A/AA scans returned zero violations.
+- Verified keyboard disclosure, visible focus for the disclosure and project filters, reduced motion, footer links, project filtering and fixed-nav clearance with a simulated 34px bottom inset. Physical-device and Safari safe-area behavior remain unverified. An approved portrait and project screenshots remain outstanding.
+
+## 2026-12-12 — Profile photographs
+
+- Integrated the supplied homepage portrait and added the two About photos to My Journey and Beyond the Keyboard. Next.js Image optimizes all three assets. The homepage frame and About images reserve space, and the portrait hover transition respects reduced motion.
+- ESLint, Next.js route type generation, TypeScript and production build passed. Chrome loaded the optimized photos and checked portrait framing and horizontal overflow at nine widths from 320 to 1920px in both themes. Reviewed mobile, tablet and desktop screenshots.
+
+## 2026-12-12 — Home and About spacing refinements
+
+- Reduced the desktop hero and portrait row height by about 11% while retaining equal-height cards and responsive portrait framing. The portrait zooms to 103% on desktop hover when reduced motion is off.
+- Aligned the My Journey text with a more compact frame for the transparent portrait and added evenly spaced dividers between Education qualifications.
+- ESLint, Next.js route type generation, TypeScript and the production build passed. Chrome checked both pages at nine widths in light and dark mode, verified portrait framing and desktop height alignment, and confirmed hover behavior with and without reduced motion.

@@ -66,13 +66,13 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <div className={`site-container ${editorial.page}`}>
-      <Link href="/projects" className={buttonVariants({ variant: "outline" })}>
+      <Link href="/projects" className={buttonVariants({ variant: "ghost", className: styles.back })}>
         <ArrowLeft aria-hidden="true" /> All projects
       </Link>
-      <EditorialHeader title={project.title}>{project.description}</EditorialHeader>
+      <EditorialHeader title={project.title} className={styles.title} />
       <div className={styles.layout}>
         <article className={styles.article} aria-label="Case study">
-          <StudySection title="Overview"><Paragraphs items={project.overview} /></StudySection>
+          <StudySection title="Overview"><Paragraphs items={project.overview ?? [project.description]} /></StudySection>
           {proseSections.map(({ title, items }) => items?.length ? (
             <StudySection key={title} title={title}><Paragraphs items={items} /></StudySection>
           ) : null)}
@@ -101,26 +101,27 @@ export default async function ProjectPage({ params }: Props) {
           {closingSections.map(({ title, items }) => items?.length ? (
             <StudySection key={title} title={title}><Paragraphs items={items} /></StudySection>
           ) : null)}
-          {!caseStudy && (
-            <p className={styles.pending}>Contribution, technical details and outcomes will be added when verified.</p>
-          )}
+          {caseStudy?.sections?.map(({ title, items }) => items.length ? (
+            <StudySection key={title} title={title}><Paragraphs items={items} /></StudySection>
+          ) : null)}
         </article>
         <aside aria-label="Project details">
           <Card className={styles.sidebar}>
             <ProjectMedia image={project.preview} illustration={project.illustration}
               sizes="(min-width: 768px) 380px, 100vw" className={listing.preview} />
             <dl>
-              <dt className={editorial.label}>Category</dt>
-              <dd>{project.category ? projectCategories[project.category] : "Pending confirmation"}</dd>
-              {project.category === "professional" && (
+              {project.category && (
+                <><dt className={editorial.label}>Category</dt><dd>{projectCategories[project.category]}</dd></>
+              )}
+              {project.teamCredit && (
                 <><dt className={editorial.label}>Team credit</dt><dd>{project.teamCredit}</dd></>
               )}
               <dt className={editorial.label}>Technologies</dt>
-              <dd>{project.technologies?.length ? (
+              <dd>
                 <ul className={listing.tags} role="list">
                   {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
                 </ul>
-              ) : "Pending confirmation"}</dd>
+              </dd>
             </dl>
             {!!project.links?.length && (
               <div className={styles.links}>

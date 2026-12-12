@@ -35,14 +35,13 @@ The build downloads fonts through `next/font`. If the build environment is offli
 
 Keep approved images under `public/images/` and reference their `/images/…` URLs in content. Add alt text and captions where applicable. Project and article slugs must be unique within their collections. Use lowercase, hyphen-separated slugs and reserve `unavailable` and `__unpublished__` for internal routing. The Journal lists published records by date and estimates reading time from the prose. Projects and article links, search, and the sitemap derive their entries from the same content records.
 
-The HTML resume draws from the shared profile, employment, education and project records. To enable **Download PDF**, add the approved file as `public/documents/mohamed-zihan-resume.pdf` and rebuild. The print action works with the HTML resume.
+The HTML resume draws from the shared profile, employment, education and project records. To enable **Download PDF**, add the approved file as `public/resume/mohamed-zihan-resume.pdf` and rebuild. The print action works with the HTML resume.
 
 ## Environment and Vercel deployment
 
 | Variable | Configuration |
 | --- | --- |
 | `SITE_URL` | Required for indexing and canonical URLs in production. Use the approved HTTPS origin, with no path, query, or fragment. |
-| `GITHUB_USERNAME` | Optional verified GitHub login when the public GitHub profile is absent from `src/content/socials.ts`. |
 | `GITHUB_TOKEN` | Optional server-only credential for GitHub's contribution calendar. Store it in the deployment environment or in an ignored local `.env.local` file. |
 
 1. Import the repository into Vercel using the Next.js preset and the repository root. The manifest selects Node.js 24.x. Check the deployment settings against the [Vercel Node.js runtime documentation](https://vercel.com/docs/functions/runtimes/node-js/node-js-versions).

@@ -1,12 +1,10 @@
 import { ArrowUpRight } from "lucide-react";
+import { githubProfile, githubUsername } from "@/content/socials";
 import { getGitHubCalendar } from "@/lib/github";
 import styles from "./home.module.css";
 
-export async function GitHubActivity({ verifiedProfile }: { verifiedProfile?: string }) {
-  const login = verifiedProfile?.match(/^https:\/\/github\.com\/([a-z\d-]+)\/?$/i)?.[1] ?? process.env.GITHUB_USERNAME?.trim();
-  const validLogin = login && /^[a-z\d](?:[a-z\d-]{0,38})$/i.test(login) ? login : undefined;
-  const profile = validLogin ? `https://github.com/${validLogin}` : verifiedProfile;
-  const calendar = validLogin && process.env.GITHUB_TOKEN ? await getGitHubCalendar(validLogin) : undefined;
+export async function GitHubActivity() {
+  const calendar = process.env.GITHUB_TOKEN ? await getGitHubCalendar(githubUsername) : undefined;
 
   return (
     <>
@@ -37,14 +35,12 @@ export async function GitHubActivity({ verifiedProfile }: { verifiedProfile?: st
         </figure>
       ) : (
         <p className={styles.muted}>
-          {profile ? "GitHub activity is currently unavailable." : "Activity preview pending a verified GitHub profile."}
+          GitHub activity is currently unavailable.
         </p>
       )}
-      {profile && (
-        <a className={styles.textLink} href={profile}>
-          View GitHub profile <ArrowUpRight size={17} aria-hidden="true" />
-        </a>
-      )}
+      <a className={styles.textLink} href={githubProfile}>
+        View GitHub profile <ArrowUpRight size={17} aria-hidden="true" />
+      </a>
     </>
   );
 }

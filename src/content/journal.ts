@@ -13,7 +13,11 @@ export type JournalArticle = {
   blocks: readonly ArticleBlock[];
 };
 
-export const articles: readonly JournalArticle[] = [];
+type ArticleRecord = (JournalArticle & { draft?: false }) |
+  (Omit<JournalArticle, "publishedAt"> & { draft: true; publishedAt?: JournalArticle["publishedAt"] });
+
+const articleRecords: readonly ArticleRecord[] = [];
+export const articles = articleRecords.filter((article): article is JournalArticle => !article.draft);
 
 export function findArticle(slug: string) {
   return articles.find((article) => article.slug === slug);

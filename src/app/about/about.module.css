@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
 
 .story { max-width: 65ch; }
@@ -16,6 +16,45 @@
 .story p { margin-block: var(--space-2); color: var(--muted-foreground); }
 .story a { margin-top: var(--space-2); }
 
+.illustrated {
+  display: grid;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.journeyPhoto, .personalPhoto { margin: 0; }
+
+.journeyPhoto img, .personalPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--card-radius);
+}
+
+.journeyPhoto { width: min(100%, 9rem); }
+
+.journeyPhoto img {
+  aspect-ratio: 8 / 9;
+  object-fit: cover;
+  object-position: center bottom;
+  background: var(--feature);
+}
+
+.story .beyond {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.personalPhoto { width: min(100%, 15rem); }
+
+@media (min-width: 40rem) {
+  .illustrated { grid-template-columns: minmax(0, 1fr) 9.5rem; align-items: center; gap: var(--space-4); }
+  .journeyPhoto { width: 100%; }
+}
+
 .education {
   display: grid;
   gap: var(--space-3);
@@ -24,6 +63,13 @@
   background: var(--feature);
   color: var(--feature-ink);
 }
+
+.education section + section {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--feature-border);
+}
+
+.education h3 { margin-bottom: var(--space-1); }
 
 @media (min-width: 48rem) {
   .layout {

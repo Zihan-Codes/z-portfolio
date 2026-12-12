@@ -16,7 +16,7 @@
 .sheet { padding: clamp(1.125rem, 4vw, 3rem); }
 .identity { padding-bottom: var(--space-5); border-bottom: 1px solid var(--border); }
 .identity h1 {
-  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.065em;
@@ -64,9 +64,14 @@
   .sheet { padding: 0; border: 0; background: white; color: black; }
   .identity { border-color: #888; }
   .identity h1 { font-size: 26pt; }
-  .columns { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+  .columns { display: block; padding-top: var(--space-3); }
+  .identity { padding-bottom: var(--space-3); }
+  .records { gap: var(--space-2); }
+  .section + .section { margin-top: var(--space-3); }
+  .section h3 { break-after: avoid; }
   .section h2 { font-size: 14pt; break-after: avoid; }
   .section li { break-inside: avoid; }
+  .section li:has(.bullets) { break-inside: auto; }
   .sheet a { color: black; }
   .tags li { padding: 0; background: transparent; }
   .tags li + li::before { content: "· "; }

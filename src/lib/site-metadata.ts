@@ -6,6 +6,7 @@ const shareImage = { width: 1200, height: 630, alt: `${personal.name} · ${perso
 function configuredOrigin() {
   try {
     const url = new URL(process.env.SITE_URL ?? "");
+    if (["zihan.lk", "www.zihan.lk"].includes(url.hostname)) return undefined;
     if (url.username || url.password || url.search || url.hash || url.pathname !== "/") return undefined;
     if (url.protocol === "https:" || (url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname))) {
       return url.origin;

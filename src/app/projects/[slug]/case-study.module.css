@@ -1,26 +1,22 @@
+.back { margin-bottom: var(--space-2); }
+.title { --page-title-size: clamp(1.875rem, 1.35rem + 2vw, 3rem); }
+.title h1 { max-width: 26ch; }
+
 .layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: var(--space-6);
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
 
 .article { max-width: 65ch; }
 .section { display: grid; gap: var(--space-2); }
 .section + .section { margin-top: var(--space-5); padding-top: var(--space-5); border-top: 1px solid var(--border); }
-.section p, .pending { color: var(--muted-foreground); }
+.section p { color: var(--muted-foreground); }
 .section h3 { font-weight: 650; }
 
-.pending {
-  margin-top: var(--space-5);
-  padding: var(--space-3) var(--space-4);
-  border-inline-start: 2px solid var(--primary);
-  background: var(--feature);
-  color: var(--feature-ink);
-}
-
-.sidebar { padding: var(--space-2); }
+.sidebar { min-width: 0; padding: var(--space-2); }
 .sidebar dl { padding: var(--space-4); }
 .sidebar dt { color: var(--muted-foreground); }
 .sidebar dd { margin-top: var(--space-1); }

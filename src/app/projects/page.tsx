@@ -15,28 +15,28 @@ export default function ProjectsPage() {
   return (
     <div className={`site-container ${editorial.page}`}>
       <EditorialHeader title="Projects">Selected software projects and case studies.</EditorialHeader>
-      <ProjectFilter entries={projects.map((project) => ({
+      <ProjectFilter categories={projectCategories} entries={projects.map((project) => ({
         slug: project.slug,
         category: project.category,
         card: (
           <Card className={styles.card}>
             <ProjectMedia image={project.preview} illustration={project.illustration}
-              className={styles.preview} sizes="(min-width: 1280px) 570px, (min-width: 640px) 48vw, 100vw" />
+              className={styles.preview} sizes="(min-width: 1280px) 390px, (min-width: 640px) 48vw, 100vw" />
             <div className={styles.cardBody}>
-              <p className={`${editorial.label} ${styles.category}`}>
-                {project.category ? projectCategories[project.category] : "Category pending"}
-              </p>
-              <h2 className={editorial.sectionTitle}>
+              {project.category && (
+                <p className={`${editorial.label} ${styles.category}`}>{projectCategories[project.category]}</p>
+              )}
+              <h2 className={`${editorial.sectionTitle} ${styles.cardTitle}`}>
                 <Link href={`/projects/${project.slug}`} className={styles.cardLink}>
                   {project.title}<ArrowUpRight size={20} aria-hidden="true" />
                 </Link>
               </h2>
               <p className={editorial.muted}>{project.description}</p>
-              {project.technologies?.length ? (
+              {!!project.technologies.length && (
                 <ul className={styles.tags} aria-label="Technologies" role="list">
                   {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
                 </ul>
-              ) : <p className={styles.pending}>Technology details pending</p>}
+              )}
             </div>
           </Card>
         ),

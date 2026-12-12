@@ -5,11 +5,11 @@ import { EditorialHeader } from "@/components/portfolio/editorial-header";
 import editorial from "@/components/portfolio/editorial.module.css";
 import { buttonVariants } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { education } from "@/content/education";
-import { currentEmployment, previousEmployment } from "@/content/experience";
+import { higherEducation } from "@/content/education";
+import { employment, employmentPeriod } from "@/content/experience";
 import { personal } from "@/content/personal";
 import { projects } from "@/content/projects";
-import { portfolioStack } from "@/content/skills";
+import { coreStack } from "@/content/skills";
 import { contactLinks } from "@/content/socials";
 import styles from "./recruiter.module.css";
 
@@ -18,7 +18,7 @@ export const metadata = pageMetadata("/recruiter", "Recruiter overview", `Experi
 export default function RecruiterPage() {
   return (
     <div className={`site-container ${editorial.page}`}>
-      <EditorialHeader title={personal.name}>{personal.role} · {personal.location}</EditorialHeader>
+      <EditorialHeader title={personal.name}>{personal.role} · {personal.location} · {personal.workArrangement}</EditorialHeader>
       <div className={styles.actions}>
         <Link href="/resume" className={buttonVariants()}>View resume <ArrowUpRight aria-hidden="true" /></Link>
         <Link href="/contact" className={buttonVariants({ variant: "outline" })}>Contact <ArrowUpRight aria-hidden="true" /></Link>
@@ -26,16 +26,20 @@ export default function RecruiterPage() {
       <div className={styles.grid}>
         <Card className={styles.card}>
           <h2 className={editorial.sectionTitle}>Experience</h2>
-          {currentEmployment.employer && <p>{personal.role} · {currentEmployment.employer}</p>}
           <ul className={styles.records} role="list">
-            {previousEmployment.map(({ organization, arrangement, title, dates }) => (
-              <li key={organization}><strong>{organization}</strong><p className={editorial.muted}>{title ?? arrangement}{dates && ` · ${dates}`}</p></li>
+            {employment.map((role) => (
+              <li key={role.employer}>
+                <strong>{role.employer}</strong>
+                <p className={editorial.muted}>{[role.title, employmentPeriod(role), role.arrangement].filter(Boolean).join(" · ")}</p>
+              </li>
             ))}
           </ul>
         </Card>
         <Card className={`${styles.card} ${styles.education}`}>
           <h2 className={editorial.sectionTitle}>Education</h2>
-          <div><strong>{education.degree}</strong><p>{education.university}</p><p>{education.startYear}–{education.endYear}</p></div>
+          {higherEducation.map(({ name, institution, status, period }) => (
+            <div key={name}><strong>{name}</strong><p>{institution}</p><p>{status} · {period}</p></div>
+          ))}
         </Card>
         <Card className={styles.card}>
           <h2 className={editorial.sectionTitle}>Selected work</h2>
@@ -49,8 +53,8 @@ export default function RecruiterPage() {
           </ul>
         </Card>
         <Card className={styles.card}>
-          <h2 className={editorial.sectionTitle}>Portfolio stack</h2>
-          <ul className={styles.tags} role="list">{portfolioStack.map((name) => <li key={name}>{name}</li>)}</ul>
+          <h2 className={editorial.sectionTitle}>Core technologies</h2>
+          <ul className={styles.tags} role="list">{coreStack.map((name) => <li key={name}>{name}</li>)}</ul>
           {!!contactLinks.length && <ul className={styles.records} role="list">{contactLinks.map(({ href, label }) => <li key={href}><a href={href}>{label}</a></li>)}</ul>}
         </Card>
       </div>

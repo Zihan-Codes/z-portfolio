@@ -1,6 +1,6 @@
 # Implementation plan
 
-Complete one phase per implementation task and stop at its boundary. The current task is planning only. Use [requirements](REQUIREMENTS.md), the [design system](DESIGN_SYSTEM.md) and the [content checklist](CONTENT_CHECKLIST.md) as inputs.
+Complete one phase per implementation task and stop at its boundary. Use [requirements](REQUIREMENTS.md), the [design system](DESIGN_SYSTEM.md) and the [content checklist](CONTENT_CHECKLIST.md) as inputs.
 
 | Phase | Work | Acceptance criteria |
 | --- | --- | --- |
@@ -11,6 +11,8 @@ Complete one phase per implementation task and stop at its boundary. The current
 | 5. Journal, Resume and Contact | Add journal index and articles, HTML resume with print styles, and verified contact links. | Journal has an honest empty state until articles are approved. Published entries show dates and reading time. Resume works at mobile widths and prints cleanly. The download appears when a real PDF exists. |
 | 6. Advanced features | Add command palette, searchable content, real GitHub activity, architecture interactions and AI or learning content as inputs become available. Evaluate a recruiter view if requested. | Ctrl+K and Cmd+K open the palette with predictable focus and dismissal. Search opens valid destinations. GitHub integration handles errors and rate limits without fabricated activity. Diagram interactions work with keyboard and touch. |
 | 7. Release verification | Audit accessibility, SEO, performance, links and deployment. Verify metadata, sitemap, robots and social cards. | All supported widths pass responsive checks. Published routes and assets resolve. A production build passes and Vercel deployment is verified against the approved domain and runtime. |
+| 8. Real portfolio content | Integrate approved professional information, education, projects, skills, and contact details into the existing portfolio. | Shared records drive the public pages, resume, recruiter view, search and metadata. Unpublished content and absent assets stay out of public views. |
+| 9. Visual refinement | Tighten typography and spacing, and refine the homepage, project cards, career timeline, stack, Contact and footer. | Existing branding and navigation are preserved. Both themes pass responsive, focus, overflow and safe-area checks. |
 
 ## Proposed folder structure
 
@@ -47,7 +49,7 @@ src/
   lib/           # shared utilities and integrations when needed
 public/
   images/
-  documents/
+  resume/
 docs/
 ```
 

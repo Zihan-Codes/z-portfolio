@@ -10,10 +10,20 @@
   color: var(--art-ink);
 }
 
-.diary {
-  --art-surface: #24283e;
-  --art-line: #63698c;
-  --art-ink: #e9e8fa;
+.diary, .hospital {
+  --art-surface: #252d34;
+  --art-line: #55636c;
+  --art-ink: #e4edf0;
+}
+
+.inventory, .payments {
+  --art-surface: #19322d;
+  --art-line: #557368;
+}
+
+.schedule, .vehicle {
+  --art-surface: #1d2b27;
+  --art-line: #597167;
 }
 
 .media img { object-fit: cover; }
@@ -42,17 +52,26 @@
 }
 
 .illustration::after { width: min(90%, 15.5rem); }
-.diary .illustration::before, .diary .illustration::after {
+:is(.diary, .inventory, .payments) .illustration::before,
+:is(.diary, .inventory, .payments) .illustration::after {
   border-radius: var(--card-radius);
   transform: rotate(-12deg) scaleX(0.8);
 }
 
+.schedule .illustration::before, .schedule .illustration::after,
+.vehicle .illustration::before, .vehicle .illustration::after {
+  aspect-ratio: 2 / 1;
+  border-radius: var(--card-radius);
+}
+
 .icon {
   display: grid;
-  width: 5rem;
+  width: clamp(3.5rem, 7vw, 4.75rem);
   aspect-ratio: 1;
   place-items: center;
   border: 1px solid var(--art-line);
   border-radius: var(--card-radius);
   background: var(--art-surface);
 }
+
+.icon svg { width: 58%; height: auto; }

@@ -34,7 +34,7 @@
 .category { color: var(--primary); font-weight: 650; }
 .article { max-width: 54rem; margin-inline: auto; }
 .article > .meta { margin-block: var(--space-4) var(--space-6); }
-.article h1 { font-size: clamp(2.35rem, 6vw, 4.5rem); letter-spacing: -0.06em; }
+.article h1 { font-size: clamp(1.875rem, 1.35rem + 2vw, 3rem); letter-spacing: -0.06em; }
 
 .prose {
   max-width: 65ch;

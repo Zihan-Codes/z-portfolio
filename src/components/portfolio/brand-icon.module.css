@@ -1,0 +1,6 @@
+.icon {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+:global(.dark) .icon { filter: invert(1); }

@@ -36,7 +36,6 @@ export default function JournalPage() {
         <Card className={styles.empty}>
           <BookOpen aria-hidden="true" size={24} />
           <h2 className={editorial.sectionTitle}>No articles published yet</h2>
-          <p className={editorial.muted}>Published writing will appear here.</p>
         </Card>
       )}
     </div>
