@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
-  margin-top: var(--space-6);
+  margin-top: var(--space-4);
 }
 
 .story { max-width: 65ch; }
@@ -16,6 +16,45 @@
 .story p { margin-block: var(--space-2); color: var(--muted-foreground); }
 .story a { margin-top: var(--space-2); }
 
+.illustrated {
+  display: grid;
+  align-items: start;
+  gap: var(--space-3);
+}
+
+.journeyPhoto, .graduationPhoto { margin: 0; }
+
+.journeyPhoto img, .graduationPhoto img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--card-radius);
+}
+
+.journeyPhoto { width: min(100%, 9rem); }
+
+.journeyPhoto img {
+  aspect-ratio: 8 / 9;
+  object-fit: cover;
+  object-position: center bottom;
+  background: var(--feature);
+}
+
+.story .graduation {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.graduationPhoto { width: min(100%, 10rem); }
+
+@media (min-width: 40rem) {
+  .illustrated { grid-template-columns: minmax(0, 1fr) 9.5rem; align-items: center; gap: var(--space-4); }
+  .journeyPhoto { width: 100%; }
+  .graduation { grid-template-columns: minmax(0, 1fr) 11rem; }
+  .graduationPhoto { width: 100%; }
+}
+
 .education {
   display: grid;
   gap: var(--space-3);
@@ -25,7 +64,93 @@
   color: var(--feature-ink);
 }
 
+.educationHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.education section + section {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--feature-border);
+}
+
+.education h3 { margin-bottom: var(--space-1); }
+
+.beyond {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--border);
+}
+
+.beyondSubtitle, .illustrationNote {
+  margin-top: var(--space-2);
+  color: var(--muted-foreground);
+}
+
+.illustrationNote { margin-top: var(--space-3); font-size: 0.8125rem; }
+
+.interestGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.interestCard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.interestImage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--muted);
+}
+
+.interestImage img { object-fit: cover; }
+
+.interestBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: clamp(1rem, 2.1vw, 1.5rem);
+}
+
+.interestBody h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.interestBody h3 svg { flex-shrink: 0; color: var(--primary); }
+.interestBody p { max-width: 62ch; color: var(--muted-foreground); }
+
+.interestTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: auto;
+  padding-top: var(--space-1);
+}
+
+.interestTags li {
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--control-radius);
+  background: var(--feature);
+  color: var(--feature-ink);
+  font-size: 0.75rem;
+}
+
 @media (min-width: 48rem) {
+  .interestGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .interestImage { aspect-ratio: 5 / 3; }
+
   .layout {
     grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
     gap: clamp(2rem, 5vw, 5rem);

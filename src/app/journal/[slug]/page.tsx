@@ -1,64 +1,123 @@
+import "katex/dist/katex.min.css";
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site-metadata";
-import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { EditorialHeader } from "@/components/portfolio/editorial-header";
 import editorial from "@/components/portfolio/editorial.module.css";
 import { buttonVariants } from "@/components/ui/button";
-import { articles, findArticle } from "@/content/journal";
-import { ArticleMeta } from "../article-meta";
+import { personal } from "@/content/personal";
+import { getPublishedArticles, relatedArticles } from "@/lib/journal";
+import { compileArticle, getArticleSource, type JournalHeading } from "@/lib/journal-article";
+import { pageMetadata, siteOrigin } from "@/lib/site-metadata";
+import { ArticleCopy } from "../article-copy";
+import { ArticleMeta, ArticleTags } from "../article-meta";
+import { JournalFigure, journalComponents } from "../journal-mdx";
 import styles from "../journal.module.css";
 
 type Props = PageProps<"/journal/[slug]">;
 
 export function generateStaticParams() {
-  // Cache Components needs a build-time sample even before the first article.
+  const articles = getPublishedArticles();
   return articles.length ? articles.map(({ slug }) => ({ slug })) : [{ slug: "__unpublished__" }];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const article = findArticle((await params).slug);
-  if (!article) notFound();
+  const source = getArticleSource((await params).slug);
+  if (!source) notFound();
+  const { article } = source;
+  if (article.draft) return { title: article.title, robots: { index: false, follow: false } };
 
-  return pageMetadata(`/journal/${article.slug}`, article.title, article.description, article.publishedAt);
+  const metadata = pageMetadata(`/journal/${article.slug}`, article.title, article.description, article.publishedAt);
+  const cover = article.coverImage;
+  const images = cover && siteOrigin ? [{ ...cover, url: new URL(cover.src, siteOrigin) }] : undefined;
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      type: "article",
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt,
+      authors: [personal.name],
+      section: article.category,
+      tags: [...article.tags],
+      ...(images && { images }),
+    },
+    twitter: images ? { ...metadata.twitter, card: "summary_large_image", images } : metadata.twitter,
+  };
 }
 
-export default async function ArticlePage({ params }: Props) {
-  const article = findArticle((await params).slug);
-  if (!article) notFound();
+function Contents({ headings }: { headings: readonly JournalHeading[] }) {
+  return (
+    <nav aria-label="On this page">
+      <ul className={styles.contentsList} role="list">
+        {headings.map(({ id, title, depth }) => (
+          <li key={id} data-depth={depth}><a href={`#${id}`}>{title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export default function ArticlePage({ params }: Props) {
+  return (
+    <Suspense fallback={<p className={`site-container ${editorial.page}`}>Loading article…</p>}>
+      <ArticleContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ArticleContent({ params }: Pick<Props, "params">) {
+  const source = getArticleSource((await params).slug);
+  if (!source) notFound();
+  const { article, body } = source;
+  const { Content, headings } = await compileArticle(body);
+  const related = article.draft ? [] : relatedArticles(article);
 
   return (
     <div className={`site-container ${editorial.page}`}>
-      <Link href="/journal" className={buttonVariants({ variant: "outline" })}>
-        <ArrowLeft aria-hidden="true" /> All articles
-      </Link>
       <article className={styles.article}>
-        <EditorialHeader title={article.title}>{article.description}</EditorialHeader>
-        <ArticleMeta article={article} />
-        <div className={styles.prose}>
-          {article.blocks.map((block, index) => {
-            switch (block.type) {
-              case "paragraph": return <p key={index}>{block.text}</p>;
-              case "heading": return <h2 key={index}>{block.text}</h2>;
-              case "list": return <ul key={index}>{block.items.map((item) => <li key={item}>{item}</li>)}</ul>;
-              case "code": return (
-                <div className={styles.code} key={index}>
-                  <p className={editorial.label}>{block.language}</p>
-                  <pre tabIndex={0} role="region" aria-label={`${block.language} code example`}><code>{block.code}</code></pre>
-                </div>
-              );
-              case "diagram": return (
-                <figure key={index}>
-                  <Image src={block.src} alt={block.alt} width={block.width} height={block.height}
-                    sizes="(min-width: 768px) 720px, 100vw" />
-                  {block.caption && <figcaption>{block.caption}</figcaption>}
-                </figure>
-              );
-            }
-          })}
+        <div className={styles.articleActions}>
+          <Link href="/journal" className={buttonVariants({ variant: "outline" })}>
+            <ArrowLeft aria-hidden="true" /> Back to Journal
+          </Link>
+          {!article.draft && <ArticleCopy kind="link" />}
         </div>
+        <EditorialHeader title={article.title}>{article.description}</EditorialHeader>
+        <div className={styles.articleInfo}>
+          <p>{article.draft ? "Draft preview" : <>By {personal.name}</>}</p>
+          <ArticleMeta article={article} showUpdated />
+          <ArticleTags tags={article.tags} />
+        </div>
+        {article.coverImage && <JournalFigure {...article.coverImage} />}
+        <div className={headings.length ? styles.readingLayout : undefined}>
+          {!!headings.length && (
+            <details className={styles.mobileContents}>
+              <summary>On this page</summary>
+              <Contents headings={headings} />
+            </details>
+          )}
+          <div className={styles.prose}><Content components={journalComponents} /></div>
+          {!!headings.length && (
+            <aside className={styles.desktopContents}>
+              <h2>On this page</h2>
+              <Contents headings={headings} />
+            </aside>
+          )}
+        </div>
+        {!!related.length && (
+          <section className={styles.related} aria-labelledby="related-articles">
+            <h2 id="related-articles" className={editorial.sectionTitle}>Related articles</h2>
+            <ul role="list">
+              {related.map(({ slug, title }) => (
+                <li key={slug}><Link href={`/journal/${slug}`} className={styles.itemLink}>
+                  {title} <ArrowUpRight size={16} aria-hidden="true" />
+                </Link></li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
     </div>
   );

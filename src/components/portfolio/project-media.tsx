@@ -1,29 +1,22 @@
 import Image from "next/image";
-import { BookOpen, Layers3, ShieldCheck } from "lucide-react";
+import { Layers3 } from "lucide-react";
 import type { ProjectImage } from "@/content/projects";
 import { cn } from "@/lib/utils";
 import styles from "./project-media.module.css";
 
-const illustrations = { security: ShieldCheck, diary: BookOpen };
-
 export function ProjectMedia({
-  image, illustration, className, sizes,
+  cover, className, sizes,
 }: {
-  image?: ProjectImage;
-  illustration?: keyof typeof illustrations;
+  cover?: ProjectImage;
   className?: string;
   sizes: string;
 }) {
-  const Icon = illustration ? illustrations[illustration] : Layers3;
-
   return (
-    <div className={cn(styles.media, illustration === "diary" && styles.diary, className)}>
-      {image ? (
-        <Image src={image.src} alt={image.alt} sizes={sizes} fill />
+    <div className={cn(styles.media, className)}>
+      {cover ? (
+        <Image src={cover.src} alt={cover.alt} sizes={sizes} fill />
       ) : (
-        <div className={styles.illustration} aria-hidden="true">
-          <span className={styles.icon}><Icon size={46} strokeWidth={1.4} /></span>
-        </div>
+        <Layers3 size={36} strokeWidth={1.4} aria-hidden="true" />
       )}
     </div>
   );

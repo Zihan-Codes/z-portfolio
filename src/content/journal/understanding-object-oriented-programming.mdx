@@ -1,0 +1,392 @@
+---
+title: "Understanding Object-Oriented Programming Through Real-World Examples"
+description: "Learn the four pillars of OOP through practical Java examples and prepare a clear answer for software engineering interviews."
+slug: "understanding-object-oriented-programming"
+publishedAt: "2026-12-12"
+category: "Software Engineering"
+tags: ["Java", "OOP", "Programming", "Interview Preparation"]
+featured: false
+draft: false
+---
+
+Object-oriented programming is one of the first concepts we learn as software developers. It is also a common topic in technical interviews. Although remembering the four pillars is fairly easy, explaining how they work together in a real application can be more challenging.
+
+In this article, we will explore OOP using two practical examples in Java: a vehicle management system and an employee payroll system. We will also look at how to explain OOP during a technical interview.
+
+## What is Object-Oriented Programming?
+
+Object-oriented programming (OOP) is a programming paradigm that organizes software around objects that contain data and behaviour.
+
+For example, a car has data such as its brand, colour and speed. It also has behaviours such as starting, accelerating and stopping. In OOP, we can represent these characteristics and behaviours together in an object.
+
+A **class** defines the structure and behaviour of a type of object. An **object** is an instance of that class, with its own state.
+
+```java
+class Car {
+    private final String brand;
+
+    Car(String brand) {
+        this.brand = brand;
+    }
+
+    void start() {
+        System.out.println(brand + " is starting");
+    }
+}
+```
+
+We can create two separate objects from the same class:
+
+```java
+Car car1 = new Car("Toyota");
+Car car2 = new Car("Honda");
+
+car1.start();
+car2.start();
+```
+
+Both objects have the same structure and behaviour, but each holds its own brand.
+
+## The four pillars of OOP
+
+| Principle | Main idea |
+| --- | --- |
+| Encapsulation | Protect an object's state and control how it is accessed or modified. |
+| Abstraction | Expose essential operations without requiring callers to know implementation details. |
+| Inheritance | Define a specialized type based on an existing type. |
+| Polymorphism | Use a common type while allowing different implementations to respond differently. |
+
+These principles are related, but each addresses a different problem.
+
+## Example 1: Vehicle management system
+
+Imagine we are developing a vehicle management system for a company that owns cars and motorcycles. Every vehicle has a brand and speed, but different vehicles may start differently.
+
+### 1. Encapsulation
+
+Encapsulation groups data and behaviour together while controlling access to internal state.
+
+Imagine allowing any part of an application to modify a vehicle's speed directly. A developer could accidentally assign a negative value, leaving the object in an invalid state.
+
+```java
+class VehicleSpeed {
+    private int speed = 0;
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public void accelerate(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException(
+                "Acceleration must be positive"
+            );
+        }
+        speed = Math.addExact(speed, amount);
+    }
+}
+```
+
+The speed is private. Other parts of the application can read it through `getSpeed()` and change it only through the controlled `accelerate()` operation.
+
+Encapsulation is not simply about adding getters and setters to every field. It is about protecting the object's state and enforcing its rules.
+
+### 2. Abstraction
+
+When driving a vehicle, we use the controls without needing to understand every internal mechanical operation. Similarly, software can expose a simple operation while hiding how that operation is implemented.
+
+In Java, an abstract class or an interface can help express that contract.
+
+```java
+abstract class Vehicle {
+    private final String brand;
+
+    protected Vehicle(String brand) {
+        this.brand = brand;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public abstract void start();
+}
+```
+
+The `Vehicle` class defines that every concrete vehicle must provide a `start()` operation. Callers do not need to know the details of how each vehicle starts.
+
+Abstraction is not limited to abstract classes. Interfaces and well-designed public methods can also provide abstraction.
+
+### 3. Inheritance
+
+A car is a vehicle. A motorcycle is also a vehicle. Both can share the common vehicle structure rather than defining the brand field and getter separately.
+
+```java
+class Car extends Vehicle {
+    public Car(String brand) {
+        super(brand);
+    }
+
+    @Override
+    public void start() {
+        System.out.println(getBrand() + " car engine started");
+    }
+}
+
+class Motorcycle extends Vehicle {
+    public Motorcycle(String brand) {
+        super(brand);
+    }
+
+    @Override
+    public void start() {
+        System.out.println(getBrand() + " motorcycle engine started");
+    }
+}
+```
+
+Both classes inherit the accessible behaviour of `Vehicle` and provide their own implementation of `start()`.
+
+Inheritance represents an **is-a relationship**. It should be used when a subtype can genuinely stand in for its parent type, not merely to avoid duplicating code.
+
+### 4. Polymorphism
+
+Now imagine that we need to start every vehicle in the company's fleet. We do not need separate processing logic for cars and motorcycles.
+
+```java
+Vehicle[] fleet = {
+    new Car("Toyota"),
+    new Motorcycle("Honda")
+};
+
+for (Vehicle vehicle : fleet) {
+    vehicle.start();
+}
+```
+
+Output:
+
+```text
+Toyota car engine started
+Honda motorcycle engine started
+```
+
+Although each variable is treated as a `Vehicle`, Java calls the implementation belonging to the actual object at runtime. This is runtime polymorphism through method overriding.
+
+The fleet processing logic can remain unchanged if we later introduce another compatible vehicle type.
+
+### Bringing the vehicle example together
+
+| Principle | How it appears in the example |
+| --- | --- |
+| Encapsulation | Speed changes through a controlled method; brand is private. |
+| Abstraction | The common `start()` operation hides implementation details. |
+| Inheritance | Car and Motorcycle extend Vehicle. |
+| Polymorphism | The fleet calls the same operation on different vehicle objects. |
+
+The small code snippets above are separate teaching examples; the introductory Car class should not be compiled alongside the later Car class with the same name.
+
+## Example 2: Employee payroll system
+
+Let us now apply the same concepts to an enterprise software problem.
+
+Imagine a simplified payroll system with two types of employees:
+
+- Salaried employees receive a fixed monthly amount.
+- Hourly employees receive an hourly rate multiplied by the number of hours worked.
+
+The payroll system should be able to process both types without requiring the payroll-processing code to know the details of each calculation.
+
+The following example uses `BigDecimal` rather than floating-point numbers for monetary values. For simplicity, it assumes a single currency and a monthly pay period, and excludes taxes, overtime, deductions and currency-specific rounding rules.
+
+### Step 1: Define the common employee type
+
+```java
+import java.math.BigDecimal;
+
+abstract class Employee {
+    private final String name;
+
+    protected Employee(String name) {
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Name is required");
+        }
+        this.name = name;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public abstract BigDecimal calculatePay();
+}
+```
+
+Every employee has a name and a way to calculate pay. However, the parent class does not specify a single calculation for all employees.
+
+### Step 2: Implement salaried employees
+
+```java
+class SalariedEmployee extends Employee {
+    private final BigDecimal monthlySalary;
+
+    public SalariedEmployee(String name, BigDecimal monthlySalary) {
+        super(name);
+        if (monthlySalary == null || monthlySalary.signum() < 0) {
+            throw new IllegalArgumentException("Invalid salary");
+        }
+        this.monthlySalary = monthlySalary;
+    }
+
+    @Override
+    public BigDecimal calculatePay() {
+        return monthlySalary;
+    }
+}
+```
+
+### Step 3: Implement hourly employees
+
+```java
+class HourlyEmployee extends Employee {
+    private final BigDecimal hourlyRate;
+    private final BigDecimal hoursWorked;
+
+    public HourlyEmployee(String name, BigDecimal hourlyRate,
+                          BigDecimal hoursWorked) {
+        super(name);
+        if (hourlyRate == null || hoursWorked == null
+                || hourlyRate.signum() < 0 || hoursWorked.signum() < 0) {
+            throw new IllegalArgumentException("Invalid rate or hours");
+        }
+        this.hourlyRate = hourlyRate;
+        this.hoursWorked = hoursWorked;
+    }
+
+    @Override
+    public BigDecimal calculatePay() {
+        return hourlyRate.multiply(hoursWorked);
+    }
+}
+```
+
+### Step 4: Process payroll using polymorphism
+
+```java
+public class PayrollDemo {
+    public static void main(String[] args) {
+        Employee[] employees = {
+            new SalariedEmployee("Alex", new BigDecimal("3000")),
+            new HourlyEmployee("Sam", new BigDecimal("20"),
+                               new BigDecimal("160"))
+        };
+
+        BigDecimal total = BigDecimal.ZERO;
+
+        for (Employee employee : employees) {
+            BigDecimal pay = employee.calculatePay();
+            total = total.add(pay);
+            System.out.println(employee.getName() + ": " + pay);
+        }
+
+        System.out.println("Total payroll: " + total);
+    }
+}
+```
+
+Output:
+
+```text
+Alex: 3000
+Sam: 3200
+Total payroll: 6200
+```
+
+Notice that the payroll loop does not contain an `if` or `switch` statement to determine the employee type. Each object knows how to calculate its own pay.
+
+### Where are the four OOP principles?
+
+| Principle | Payroll example |
+| --- | --- |
+| Encapsulation | Salary, hourly rate and working hours are private and validated during construction. |
+| Abstraction | Employee exposes the common `calculatePay()` operation. |
+| Inheritance | SalariedEmployee and HourlyEmployee extend Employee. |
+| Polymorphism | The payroll loop calls `calculatePay()` on either type without knowing its calculation details. |
+
+If we later introduce a compatible commission-based employee type, we can add its calculation without changing this payroll loop.
+
+In a real payroll system, however, employees may have multiple compensation components. In that situation, composition and separate pay-calculation strategies may be more flexible than creating a subclass for every possible combination.
+
+## How to answer OOP questions in an interview
+
+### What is OOP? Explain its four pillars with an example.
+
+A possible spoken answer is:
+
+> Object-oriented programming is a programming paradigm that organizes code around objects containing data and behaviour. Its four main principles are encapsulation, abstraction, inheritance and polymorphism.
+>
+> For example, in an employee payroll system, encapsulation protects salary and working-hour information by keeping fields private and controlling how they are set. Abstraction provides a common calculatePay operation without exposing its implementation to the payroll processor. Inheritance allows salaried and hourly employee classes to extend a common Employee class. Polymorphism allows the payroll processor to call the same calculatePay method on different employee objects, while each object performs its own calculation.
+>
+> Together, these principles can make software more modular, maintainable and easier to extend when used appropriately.
+
+This answer explains the definition, all four pillars and one consistent example instead of relying on four unrelated analogies.
+
+### What is the difference between encapsulation and abstraction?
+
+Encapsulation controls access to an object's internal state and protects its rules. Abstraction exposes what an object can do without requiring callers to understand how it does it.
+
+In the payroll example, private salary fields and constructor validation demonstrate encapsulation. The common `calculatePay()` contract demonstrates abstraction.
+
+### What is the difference between inheritance and polymorphism?
+
+Inheritance defines a relationship between types and allows a subclass to inherit accessible behaviour. Polymorphism allows callers to work through a common type while different objects provide different behaviour.
+
+For example, HourlyEmployee extends Employee through inheritance. Calling `calculatePay()` through an Employee reference demonstrates polymorphism when the actual implementation is selected at runtime.
+
+### What is the difference between overloading and overriding?
+
+Method overloading means defining methods with the same name but different parameter lists. Java resolves the overload at compile time based on the applicable argument and reference types.
+
+```java
+class Calculator {
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+}
+```
+
+Method overriding means a subclass provides a new implementation of an inherited instance method with a compatible signature. Java selects the implementation of an overridable instance method at runtime based on the actual object.
+
+The `calculatePay()` implementations in the payroll example demonstrate overriding.
+
+Overloading is often called compile-time polymorphism in interview discussions, while overriding enables runtime subtype polymorphism.
+
+### What is the difference between an abstract class and an interface?
+
+An abstract class can define shared instance state, constructors, concrete methods and abstract methods. An interface primarily defines a contract and can also provide default and static methods in modern Java.
+
+A Java class can extend only one class but can implement multiple interfaces. Use an abstract class when related types need a meaningful common base; use an interface when you want to express a capability or contract that different types can implement.
+
+### Is inheritance always the best way to reuse code?
+
+No. Inheritance can create tight coupling between parent and child classes. Composition allows objects to use other objects to perform work and can make behaviour easier to replace.
+
+For example, instead of creating many employee subclasses for different pay rules, an employee could use a separate pay-calculation strategy. The right approach depends on the business requirements.
+
+## Final thoughts
+
+Understanding OOP is not just about memorizing four definitions for an interview. It is about understanding how to organize responsibilities, protect state and design components that can work together without unnecessary dependencies.
+
+The vehicle example helps visualize the concepts, while the payroll example demonstrates how they can be applied to business software.
+
+OOP is a useful approach, but not every problem requires inheritance or a complex class hierarchy. Good design starts with understanding the problem and choosing the simplest structure that satisfies its requirements.
+
+## Further reading
+
+- [Oracle Java Tutorials: Object-Oriented Programming Concepts](https://docs.oracle.com/javase/tutorial/java/concepts/)
+- [Oracle Java Tutorials: Interfaces and Inheritance](https://docs.oracle.com/javase/tutorial/java/IandI/)
+- [Java BigDecimal documentation](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)

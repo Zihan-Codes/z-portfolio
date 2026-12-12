@@ -1,16 +1,16 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { projectCategories, type ProjectCategory } from "@/content/projects";
+import type { ProjectCategory } from "@/content/projects";
 import styles from "./projects.module.css";
 
-const filters = [["all", "All"], ...Object.entries(projectCategories)] as const;
-
 export function ProjectFilter({
-  entries,
+  entries, categories,
 }: {
+  categories: Readonly<Record<ProjectCategory, string>>;
   entries: readonly { slug: string; category?: ProjectCategory; card: ReactNode }[];
 }) {
+  const filters = [["all", "All"], ...Object.entries(categories)] as const;
   const [filter, setFilter] = useState("all");
   const visible = entries.filter(({ category }) => filter === "all" || category === filter);
 

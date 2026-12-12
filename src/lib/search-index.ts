@@ -1,6 +1,8 @@
-import { articles } from "@/content/journal";
+import { getPublishedArticles } from "@/lib/journal";
 import { projects } from "@/content/projects";
 import { skills } from "@/content/skills";
+import { employment } from "@/content/experience";
+import { contactLinks } from "@/content/socials";
 import { links, recruiter, resume } from "./navigation";
 
 export type SearchResult = {
@@ -14,11 +16,11 @@ export type SearchResult = {
 
 const pageKeywords: Record<string, string> = {
   "/about": "profile biography",
-  "/experience": "career employment work history",
+  "/experience": `career employment work history ${employment.map(({ employer, title }) => `${employer} ${title}`).join(" ")}`,
   "/projects": "selected work case studies",
   "/stack": "skills tools tech stack",
   "/journal": "writing articles notes",
-  "/contact": "get in touch email",
+  "/contact": `get in touch ${contactLinks.map(({ label, detail }) => `${label} ${detail}`).join(" ")}`,
   "/resume": "cv curriculum vitae print download",
   "/recruiter": "hiring candidate professional summary",
 };
@@ -35,16 +37,16 @@ export function buildSearchIndex(): SearchResult[] {
       kind: "Project" as const,
       keywords: [description, category, ...(technologies ?? [])].filter(Boolean).join(" "),
     })),
-    ...skills.flatMap(({ title, entries }) => entries.map(({ name, context }) => ({
+    ...skills.flatMap(({ title, entries }) => entries.map(({ name, contexts }) => ({
       id: `technology-${title}-${name}`,
       label: name,
       href: "/stack",
       kind: "Technology" as const,
-      keywords: `${title} ${context} tech stack`,
+      keywords: `${title} ${contexts.join(" ")} tech stack`,
     }))),
-    ...articles.map(({ slug, title, description, category }) => ({
+    ...getPublishedArticles().map(({ slug, title, description, category, tags }) => ({
       id: `article-${slug}`, label: title, href: `/journal/${slug}`, kind: "Article" as const,
-      keywords: `${description} ${category}`,
+      keywords: `${description} ${category} ${tags.join(" ")}`,
     })),
     ...(["light", "dark", "system"] as const).map((theme) => ({
       id: `theme-${theme}`, label: `Use ${theme} theme`, kind: "Action" as const, theme,

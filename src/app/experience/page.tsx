@@ -1,71 +1,84 @@
-import { pageMetadata } from "@/lib/site-metadata";
-import { BriefcaseBusiness, ChevronDown } from "lucide-react";
+import { BriefcaseBusiness, CalendarDays, ChevronDown } from "lucide-react";
+import { TechnologyIcon } from "@/components/portfolio/technology-icon";
+import { OrganizationLogo } from "@/components/portfolio/organization-logo";
 import { EditorialHeader } from "@/components/portfolio/editorial-header";
 import editorial from "@/components/portfolio/editorial.module.css";
 import { Card } from "@/components/ui/card";
-import { currentEmployment, previousEmployment } from "@/content/experience";
-import { personal } from "@/content/personal";
+import { currentEmployment, employmentPeriod, previousEmployment, type Employment } from "@/content/experience";
+import { pageMetadata } from "@/lib/site-metadata";
 import styles from "./experience.module.css";
 
-export const metadata = pageMetadata("/experience", "Experience", "Career history and professional experience of Mohamed Zihan in Sri Lanka.");
+export const metadata = pageMetadata("/experience", "Experience", "Mohamed Zihan’s software engineering, enterprise development and technical education experience.");
+
+function Role({ role }: { role: Employment }) {
+  const period = employmentPeriod(role);
+  const context = [role.location, role.arrangement].filter(Boolean).join(" · ");
+  const sections = [
+    { title: "Responsibilities", items: role.responsibilities },
+    { title: "Research skills", items: role.researchSkills },
+    { title: "Achievements", items: role.achievements },
+  ];
+
+  return (
+    <>
+      <header className={styles.roleHeader}>
+        <div className={styles.identity}>
+          <OrganizationLogo name={role.employer} logo={role.logo} />
+          <div>
+            <h3 className={editorial.sectionTitle}>{role.title}</h3>
+            <p className={styles.employer}>{role.employer}</p>
+          </div>
+        </div>
+        {(period || context) && (
+          <div className={styles.roleContext}>
+            {period && <p className={styles.period}><CalendarDays size={15} aria-hidden="true" /> {period}</p>}
+            {context && <p className={styles.arrangement}>{context}</p>}
+          </div>
+        )}
+      </header>
+      {role.description && <p className={styles.description}>{role.description}</p>}
+      {!!role.technologies?.length && (
+        <ul className={styles.tags} role="list" aria-label="Technologies">
+          {role.technologies.map((technology) => <li key={technology}><TechnologyIcon name={technology} size={14} /> {technology}</li>)}
+        </ul>
+      )}
+      {sections.some(({ items }) => items?.length) && (
+        <details className={styles.disclosure}>
+          <summary>Role details <ChevronDown className={styles.chevron} size={18} aria-hidden="true" /></summary>
+          <div className={styles.details}>
+            {sections.map(({ title, items }) => items?.length ? (
+              <div className={styles.detailSection} key={title}>
+                <h4>{title}</h4>
+                <ul>{items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </div>
+            ) : null)}
+          </div>
+        </details>
+      )}
+    </>
+  );
+}
 
 export default function ExperiencePage() {
   return (
     <div className={`site-container ${editorial.page}`}>
-      <EditorialHeader title="Experience">My professional background in {personal.location}.</EditorialHeader>
-      <div className={styles.layout}>
-        <section aria-labelledby="previous-roles">
-          <h2 id="previous-roles" className={editorial.sectionTitle}>Previous roles</h2>
-          <ul className={styles.timeline} role="list">
-            {previousEmployment.map((role) => {
-              const sections = [
-                { title: "Responsibilities", items: role.responsibilities },
-                { title: "Technical contributions", items: role.contributions },
-                { title: "Achievements", items: role.achievements },
-                { title: "Technologies", items: role.technologies },
-              ].filter(({ items }) => items?.length);
-
-              return (
-                <li key={role.organization}>
-                  <Card>
-                    <details className={styles.disclosure}>
-                      <summary>
-                        <span>
-                          <strong>{role.organization}</strong>
-                          <span className={styles.arrangement}>{role.title ?? role.arrangement}</span>
-                        </span>
-                        <ChevronDown className={styles.chevron} size={20} aria-hidden="true" />
-                      </summary>
-                      <div className={styles.details}>
-                        <dl>
-                          <div><dt>Work arrangement</dt><dd>{role.arrangement}</dd></div>
-                          <div><dt>Dates</dt><dd>{role.dates ?? "Dates pending"}</dd></div>
-                        </dl>
-                        {sections.length ? sections.map(({ title, items }) => (
-                          <div className={styles.detailSection} key={title}>
-                            <h3>{title}</h3>
-                            <ul>{items?.map((item) => <li key={item}>{item}</li>)}</ul>
-                          </div>
-                        )) : (
-                          <p className={editorial.muted}>Role responsibilities, contributions, achievements and technologies are pending.</p>
-                        )}
-                      </div>
-                    </details>
-                  </Card>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-        <aside aria-labelledby="current-role">
-          <Card className={styles.current}>
-            <BriefcaseBusiness aria-hidden="true" size={23} />
-            <h2 id="current-role" className={editorial.label}>Current role</h2>
-            <p className={editorial.sectionTitle}>{personal.role}</p>
-            <p>{currentEmployment.employer ?? "Employer details pending."}</p>
-          </Card>
-        </aside>
-      </div>
+      <EditorialHeader title="Experience">Enterprise software engineering, technical education and freelance development.</EditorialHeader>
+      <section aria-labelledby="current-role">
+        <Card className={styles.current}>
+          <h2 id="current-role" className={`${editorial.label} ${styles.currentLabel}`}>
+            <BriefcaseBusiness aria-hidden="true" size={17} /> Current role
+          </h2>
+          <Role role={currentEmployment} />
+        </Card>
+      </section>
+      <section className={styles.history} aria-labelledby="previous-roles">
+        <h2 id="previous-roles" className={editorial.sectionTitle}>Previous roles</h2>
+        <ul className={styles.timeline} role="list">
+          {previousEmployment.map((role) => (
+            <li key={role.employer}><Card className={styles.role}><Role role={role} /></Card></li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

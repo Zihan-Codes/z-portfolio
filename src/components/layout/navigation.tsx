@@ -9,6 +9,7 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { personal } from "@/content/personal";
 import { links, moreLinks, resume } from "@/lib/navigation";
 import type { SearchResult } from "@/lib/search-index";
+import { BrandLogo } from "./brand-logo";
 import { CommandPalette } from "./command-palette";
 
 const compact = [
@@ -40,9 +41,9 @@ export function Navigation({ searchEntries }: { searchEntries: readonly SearchRe
     <>
       <header className="site-header">
         <div className="site-container header-inner">
-          <Link href="/" className="site-brand">
-            <span className="brand-mark" aria-hidden="true">MZ</span>
-            <span className="site-brand-name">{personal.name}</span>
+          <Link href="/" className="site-brand" aria-label={personal.name}>
+            <BrandLogo />
+            <span className="site-brand-wordmark">{personal.wordmark}</span>
           </Link>
           <nav className="desktop-nav" aria-label="Primary">
             {links.map(({ href, label }) => (

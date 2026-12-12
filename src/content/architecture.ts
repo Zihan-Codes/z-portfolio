@@ -5,8 +5,8 @@ export type ArchitectureGraph = {
 
 export const portfolioArchitecture: ArchitectureGraph = {
   nodes: [
-    { id: "content", label: "Typed content", description: "Local TypeScript modules hold profile data, case studies and journal records." },
-    { id: "rendering", label: "App Router", description: "Next.js renders pages from those modules and prerenders known case-study slugs." },
+    { id: "content", label: "Typed content", description: "Local TypeScript modules hold professional experience, qualifications, project case studies and journal records." },
+    { id: "rendering", label: "App Router", description: "Next.js renders public portfolio pages and prerenders published project and article slugs." },
     { id: "browser", label: "Browser", description: "The browser receives HTML and CSS. Client components handle search, filters and theme preferences." },
   ],
   connections: [

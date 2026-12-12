@@ -1,58 +1,11 @@
 .media {
-  --art-surface: #122920;
-  --art-line: #436957;
-  --art-ink: #daefdf;
   position: relative;
-  isolation: isolate;
+  display: grid;
+  place-items: center;
   overflow: hidden;
   border-radius: calc(var(--card-radius) - 4px);
-  background: var(--art-surface);
-  color: var(--art-ink);
+  background: var(--muted);
+  color: var(--muted-foreground);
 }
 
-.diary {
-  --art-surface: #24283e;
-  --art-line: #63698c;
-  --art-ink: #e9e8fa;
-}
-
-.media img { object-fit: cover; }
-
-.illustration {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  isolation: isolate;
-  background-image:
-    linear-gradient(to right, color-mix(in srgb, var(--art-line), transparent 55%) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--art-line), transparent 55%) 1px, transparent 1px);
-  background-position: center;
-  background-size: 1.5rem 1.5rem;
-}
-
-.illustration::before, .illustration::after {
-  position: absolute;
-  z-index: -1;
-  width: min(72%, 12rem);
-  aspect-ratio: 1;
-  border: 1px solid var(--art-line);
-  border-radius: 50%;
-  content: "";
-}
-
-.illustration::after { width: min(90%, 15.5rem); }
-.diary .illustration::before, .diary .illustration::after {
-  border-radius: var(--card-radius);
-  transform: rotate(-12deg) scaleX(0.8);
-}
-
-.icon {
-  display: grid;
-  width: 5rem;
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid var(--art-line);
-  border-radius: var(--card-radius);
-  background: var(--art-surface);
-}
+.media img { object-fit: contain; }

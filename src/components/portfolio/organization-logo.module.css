@@ -1,0 +1,24 @@
+.frame {
+  display: grid;
+  flex: none;
+  inline-size: clamp(2.75rem, 5vw, 3.5rem);
+  block-size: clamp(2.75rem, 5vw, 3.5rem);
+  place-items: stretch;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--control-radius);
+  background: #fff;
+  color: #12362a;
+}
+
+.wide { inline-size: clamp(6.5rem, 9vw, 7.5rem); }
+
+.image { position: relative; display: block; }
+.image img { object-fit: contain; object-position: center; }
+
+.initials {
+  place-self: center;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+}

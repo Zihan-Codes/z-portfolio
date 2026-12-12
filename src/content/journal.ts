@@ -1,30 +1,32 @@
-type ArticleBlock =
-  | { type: "paragraph" | "heading"; text: string }
-  | { type: "list"; items: readonly string[] }
-  | { type: "code"; language: string; code: string }
-  | { type: "diagram"; src: `/images/${string}`; alt: string; caption?: string; width: number; height: number };
+export const journalCategories = [
+  "Software Engineering",
+  "Backend & APIs",
+  "Security",
+  "Research",
+  "Artificial Intelligence",
+  "Career & Learning",
+] as const;
 
-export type JournalArticle = {
+export type JournalCategory = (typeof journalCategories)[number];
+
+export type JournalCover = {
+  src: `/images/${string}`;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+type JournalMetadata = {
   slug: string;
   title: string;
   description: string;
-  category: "Engineering" | "Research" | "Learning";
-  publishedAt: `${number}-${number}-${number}`;
-  blocks: readonly ArticleBlock[];
+  category: JournalCategory;
+  tags: readonly string[];
+  featured: boolean;
+  readingMinutes: number;
+  updatedAt?: string;
+  coverImage?: JournalCover;
 };
 
-export const articles: readonly JournalArticle[] = [];
-
-export function findArticle(slug: string) {
-  return articles.find((article) => article.slug === slug);
-}
-
-export function readingMinutes({ blocks }: JournalArticle) {
-  const wordCount = blocks.reduce((total, block) => {
-    if ("text" in block) return total + block.text.trim().split(/\s+/).filter(Boolean).length;
-    if (block.type === "list") return total + block.items.join(" ").trim().split(/\s+/).filter(Boolean).length;
-    return total;
-  }, 0);
-
-  return Math.max(1, Math.ceil(wordCount / 220));
-}
+export type PublishedArticle = JournalMetadata & { draft: false; publishedAt: string };
+export type JournalArticle = PublishedArticle | (JournalMetadata & { draft: true; publishedAt?: string });
